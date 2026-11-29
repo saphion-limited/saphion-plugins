@@ -6274,6 +6274,7 @@
     ],
     "window": [
      "",
+     "all",
      "last_30_days",
      "last_3_months",
      "last_7_days",
@@ -6843,6 +6844,20 @@
        },
        "segments": {
         "items": {
+         "enum": [
+          "today",
+          "yesterday",
+          "this_week",
+          "last_month",
+          "this_month",
+          "this_quarter",
+          "this_financial_year",
+          "last_7_days",
+          "last_30_days",
+          "last_90_days",
+          "last_3_months",
+          "trailing_12_months"
+         ],
          "type": "string"
         },
         "type": "array"
@@ -6929,7 +6944,8 @@
          "last_30_days",
          "last_90_days",
          "last_3_months",
-         "trailing_12_months"
+         "trailing_12_months",
+         "all"
         ],
         "type": "string"
        },
@@ -7299,6 +7315,7 @@
   "document_change": {
    "choices": {
     "act": [
+     "add_feedback",
      "archive",
      "create",
      "delete",
@@ -7383,6 +7400,10 @@
      "statuslist",
      "table",
      "waterfall"
+    ],
+    "on": [
+     "opportunity",
+     "response"
     ],
     "op": [
      "delete",
@@ -7949,6 +7970,35 @@
         "value"
        ]
       }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "add_feedback"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "item",
+         "on",
+         "text"
+        ]
+       },
+       "required": [
+        "on",
+        "text"
+       ]
+      }
      }
     ],
     "properties": {
@@ -7967,7 +8017,8 @@
        "delete",
        "archive",
        "restore",
-       "property"
+       "property",
+       "add_feedback"
       ],
       "type": "string"
      },
@@ -8044,6 +8095,11 @@
       "minItems": 1,
       "type": "array"
      },
+     "item": {
+      "maxLength": 170,
+      "minLength": 1,
+      "type": "string"
+     },
      "key": {
       "minLength": 1,
       "type": "string"
@@ -8054,6 +8110,13 @@
      "note": {
       "maxLength": 400,
       "minLength": 1,
+      "type": "string"
+     },
+     "on": {
+      "enum": [
+       "response",
+       "opportunity"
+      ],
       "type": "string"
      },
      "operations": {
@@ -8809,6 +8872,20 @@
           },
           "segments": {
            "items": {
+            "enum": [
+             "today",
+             "yesterday",
+             "this_week",
+             "last_month",
+             "this_month",
+             "this_quarter",
+             "this_financial_year",
+             "last_7_days",
+             "last_30_days",
+             "last_90_days",
+             "last_3_months",
+             "trailing_12_months"
+            ],
             "type": "string"
            },
            "type": "array"
@@ -9326,6 +9403,11 @@
      "tab_of_continuation_ref": {
       "type": "string"
      },
+     "text": {
+      "maxLength": 20000,
+      "minLength": 1,
+      "type": "string"
+     },
      "title": {
       "maxLength": 240,
       "minLength": 1,
@@ -9337,16 +9419,23 @@
      "value": {
       "anyOf": [
        {
-        "type": "string"
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "type": "integer"
+         },
+         {
+          "type": "number"
+         },
+         {
+          "type": "boolean"
+         }
+        ]
        },
        {
-        "type": "integer"
-       },
-       {
-        "type": "number"
-       },
-       {
-        "type": "boolean"
+        "type": "null"
        }
       ]
      },
@@ -15684,6 +15773,7 @@
      "remove_identity_image",
      "remove_targets",
      "reset_setting",
+     "start_export",
      "targets",
      "type_identity",
      "type_reference",
@@ -16564,6 +16654,28 @@
         ]
        }
       }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "start_export"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description"
+        ]
+       }
+      }
      }
     ],
     "properties": {
@@ -16595,7 +16707,8 @@
        "type_reference",
        "type_window",
        "choice_list",
-       "delete_choice_list"
+       "delete_choice_list",
+       "start_export"
       ],
       "type": "string"
      },
@@ -22617,10 +22730,12 @@
     "action": [
      "add",
      "choice_add",
+     "choice_bring_back",
      "choice_colour",
      "choice_duplicate",
      "choice_move",
      "choice_rename",
+     "choice_retire",
      "choice_update",
      "duplicate",
      "move",
@@ -23105,6 +23220,49 @@
              "with_values",
              "name",
              "colour",
+             "view",
+             "view_roles",
+             "view_people_continuation_refs",
+             "view_teams_continuation_refs",
+             "edit",
+             "edit_roles",
+             "edit_people_continuation_refs",
+             "edit_teams_continuation_refs"
+            ]
+           }
+          },
+          "required": [
+           "choice_continuation_ref"
+          ]
+         }
+        },
+        {
+         "if": {
+          "properties": {
+           "action": {
+            "enum": [
+             "choice_retire",
+             "choice_bring_back"
+            ]
+           }
+          },
+          "required": [
+           "action"
+          ]
+         },
+         "then": {
+          "propertyNames": {
+           "not": {
+            "enum": [
+             "field",
+             "ordinal",
+             "with_values",
+             "name",
+             "colour",
+             "category",
+             "meaning",
+             "probability",
+             "forecast",
              "view",
              "view_roles",
              "view_people_continuation_refs",
@@ -23774,7 +23932,9 @@
        "choice_colour",
        "choice_move",
        "choice_duplicate",
-       "choice_update"
+       "choice_update",
+       "choice_retire",
+       "choice_bring_back"
       ],
       "type": "string"
      },
