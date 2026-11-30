@@ -6178,6 +6178,7 @@
      "sum"
     ],
     "better": [
+     "",
      "down",
      "up"
     ],
@@ -6192,6 +6193,35 @@
      "add",
      "change",
      "remove"
+    ],
+    "icon": [
+     "",
+     "actions",
+     "award",
+     "building",
+     "calendar",
+     "chart",
+     "checklist",
+     "clipboardCheck",
+     "completed",
+     "currency",
+     "folder",
+     "forecast",
+     "gauge",
+     "handshake",
+     "hardHat",
+     "overdue",
+     "people",
+     "percent",
+     "project",
+     "target",
+     "team",
+     "time",
+     "timer",
+     "todo",
+     "trendingUp",
+     "user",
+     "warning"
     ],
     "kind": [
      "bars",
@@ -6235,12 +6265,23 @@
      "text_not_contains",
      "text_starts_with"
     ],
+    "palette": [
+     "",
+     "blue",
+     "green",
+     "indigo",
+     "mixed",
+     "rose",
+     "status",
+     "warm"
+    ],
     "period": [
      "dashboard",
      "none",
      "own"
     ],
     "show": [
+     "",
      "share",
      "value"
     ],
@@ -6249,13 +6290,23 @@
      "descending"
     ],
     "spark": [
+     "",
      "area",
      "bar",
      "line"
     ],
     "spark_at": [
+     "",
      "below",
      "inline"
+    ],
+    "tone": [
+     "",
+     "blue",
+     "green",
+     "indigo",
+     "rose",
+     "warm"
     ],
     "trend_window": [
      "",
@@ -6725,6 +6776,7 @@
        },
        "better": {
         "enum": [
+         "",
          "up",
          "down"
         ],
@@ -6783,6 +6835,35 @@
         "type": "integer"
        },
        "icon": {
+        "enum": [
+         "",
+         "actions",
+         "todo",
+         "completed",
+         "overdue",
+         "warning",
+         "timer",
+         "time",
+         "calendar",
+         "currency",
+         "percent",
+         "target",
+         "forecast",
+         "trendingUp",
+         "people",
+         "user",
+         "team",
+         "folder",
+         "project",
+         "handshake",
+         "hardHat",
+         "building",
+         "checklist",
+         "clipboardCheck",
+         "chart",
+         "gauge",
+         "award"
+        ],
         "type": "string"
        },
        "in_": {
@@ -6826,6 +6907,16 @@
         "type": "string"
        },
        "palette": {
+        "enum": [
+         "",
+         "indigo",
+         "warm",
+         "green",
+         "blue",
+         "rose",
+         "mixed",
+         "status"
+        ],
         "type": "string"
        },
        "period": {
@@ -6864,6 +6955,7 @@
        },
        "show": {
         "enum": [
+         "",
          "value",
          "share"
         ],
@@ -6884,6 +6976,7 @@
        },
        "spark": {
         "enum": [
+         "",
          "line",
          "bar",
          "area"
@@ -6892,6 +6985,7 @@
        },
        "spark_at": {
         "enum": [
+         "",
          "inline",
          "below"
         ],
@@ -6907,6 +7001,14 @@
         "type": "string"
        },
        "tone": {
+        "enum": [
+         "",
+         "indigo",
+         "warm",
+         "green",
+         "blue",
+         "rose"
+        ],
         "type": "string"
        },
        "trend": {
@@ -7350,6 +7452,7 @@
      "sum"
     ],
     "better": [
+     "",
      "down",
      "up"
     ],
@@ -7380,6 +7483,35 @@
     "format": [
      "landscape",
      "portrait"
+    ],
+    "icon": [
+     "",
+     "actions",
+     "award",
+     "building",
+     "calendar",
+     "chart",
+     "checklist",
+     "clipboardCheck",
+     "completed",
+     "currency",
+     "folder",
+     "forecast",
+     "gauge",
+     "handshake",
+     "hardHat",
+     "overdue",
+     "people",
+     "percent",
+     "project",
+     "target",
+     "team",
+     "time",
+     "timer",
+     "todo",
+     "trendingUp",
+     "user",
+     "warning"
     ],
     "kind": [
      "bars",
@@ -7435,12 +7567,23 @@
      "text_not_contains",
      "text_starts_with"
     ],
+    "palette": [
+     "",
+     "blue",
+     "green",
+     "indigo",
+     "mixed",
+     "rose",
+     "status",
+     "warm"
+    ],
     "period": [
      "dashboard",
      "none",
      "own"
     ],
     "show": [
+     "",
      "share",
      "value"
     ],
@@ -7449,13 +7592,23 @@
      "descending"
     ],
     "spark": [
+     "",
      "area",
      "bar",
      "line"
     ],
     "spark_at": [
+     "",
      "below",
      "inline"
+    ],
+    "tone": [
+     "",
+     "blue",
+     "green",
+     "indigo",
+     "rose",
+     "warm"
     ]
    },
    "doors": [
@@ -8717,6 +8870,7 @@
           },
           "better": {
            "enum": [
+            "",
             "up",
             "down"
            ],
@@ -8811,6 +8965,35 @@
            "type": "integer"
           },
           "icon": {
+           "enum": [
+            "",
+            "actions",
+            "todo",
+            "completed",
+            "overdue",
+            "warning",
+            "timer",
+            "time",
+            "calendar",
+            "currency",
+            "percent",
+            "target",
+            "forecast",
+            "trendingUp",
+            "people",
+            "user",
+            "team",
+            "folder",
+            "project",
+            "handshake",
+            "hardHat",
+            "building",
+            "checklist",
+            "clipboardCheck",
+            "chart",
+            "gauge",
+            "award"
+           ],
            "type": "string"
           },
           "in_": {
@@ -8854,6 +9037,16 @@
            "type": "string"
           },
           "palette": {
+           "enum": [
+            "",
+            "indigo",
+            "warm",
+            "green",
+            "blue",
+            "rose",
+            "mixed",
+            "status"
+           ],
            "type": "string"
           },
           "period": {
@@ -8892,6 +9085,7 @@
           },
           "show": {
            "enum": [
+            "",
             "value",
             "share"
            ],
@@ -8912,6 +9106,7 @@
           },
           "spark": {
            "enum": [
+            "",
             "line",
             "bar",
             "area"
@@ -8920,6 +9115,7 @@
           },
           "spark_at": {
            "enum": [
+            "",
             "inline",
             "below"
            ],
@@ -8935,6 +9131,14 @@
            "type": "string"
           },
           "tone": {
+           "enum": [
+            "",
+            "indigo",
+            "warm",
+            "green",
+            "blue",
+            "rose"
+           ],
            "type": "string"
           },
           "trend": {
@@ -11635,7 +11839,7 @@
     "properties": {
      "items": {
       "items": {
-       "pattern": "^(?:document|diagram|whiteboard|dashboard|field|automation)(\\.[a-z0-9_.-]+)?$",
+       "pattern": "^(?:document|diagram|whiteboard|dashboard|field|automation|board)(\\.[a-z0-9_.-]+)?$",
        "type": "string"
       },
       "maxItems": 8,
@@ -25121,7 +25325,6 @@
     ],
     "kind_of_record": [
      "client",
-     "crm_bid_submission",
      "deal",
      "lead",
      "organisation",
@@ -25274,8 +25477,7 @@
        "lead",
        "client",
        "team",
-       "organisation",
-       "crm_bid_submission"
+       "organisation"
       ],
       "type": "string"
      },
