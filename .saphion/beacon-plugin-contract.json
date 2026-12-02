@@ -14465,6 +14465,69 @@
     "type": "object"
    }
   },
+  "my_settings": {
+   "choices": {
+    "act": [
+     "star",
+     "starred",
+     "unstar"
+    ]
+   },
+   "doors": [
+    "beacon",
+    "codeact"
+   ],
+   "family": "group_my_settings",
+   "schema": {
+    "additionalProperties": false,
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "star",
+          "unstar",
+          "starred"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "required": [
+        "resource_continuation_ref"
+       ]
+      }
+     }
+    ],
+    "properties": {
+     "act": {
+      "enum": [
+       "star",
+       "unstar",
+       "starred"
+      ],
+      "type": "string"
+     },
+     "description": {
+      "maxLength": 240,
+      "minLength": 1,
+      "type": "string"
+     },
+     "resource_continuation_ref": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "act",
+     "resource_continuation_ref"
+    ],
+    "type": "object"
+   }
+  },
   "my_settings_change": {
    "choices": {
     "accent": [
@@ -14487,10 +14550,8 @@
      "put_back_notifications",
      "read",
      "remove_my_picture",
-     "star",
      "unfollow",
-     "unread",
-     "unstar"
+     "unread"
     ],
     "channel": [
      "email",
@@ -14645,34 +14706,6 @@
        "properties": {
         "act": {
          "enum": [
-          "star",
-          "unstar",
-          "follow"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description",
-         "resource_continuation_ref"
-        ]
-       },
-       "required": [
-        "resource_continuation_ref"
-       ]
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
           "unfollow"
          ]
         }
@@ -14714,8 +14747,8 @@
         "enum": [
          "act",
          "description",
-         "resource_continuation_ref",
-         "notification_continuation_ref"
+         "notification_continuation_ref",
+         "resource_continuation_ref"
         ]
        }
       }
@@ -14743,6 +14776,32 @@
        },
        "required": [
         "cleared_continuation_ref"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "follow"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "resource_continuation_ref"
+        ]
+       },
+       "required": [
+        "resource_continuation_ref"
        ]
       }
      },
@@ -15439,14 +15498,12 @@
      },
      "act": {
       "enum": [
-       "star",
-       "unstar",
-       "follow",
        "unfollow",
        "read",
        "unread",
        "cleared",
        "put_back_notifications",
+       "follow",
        "notification_choices",
        "my_presence",
        "my_settings",
@@ -15692,7 +15749,7 @@
       "items": {
        "type": "string"
       },
-      "maxItems": 200,
+      "maxItems": 1000,
       "minItems": 1,
       "type": "array"
      },
@@ -27780,8 +27837,8 @@
      "role": {
       "default": "member",
       "enum": [
-       "member",
-       "owner"
+       "owner",
+       "member"
       ],
       "type": "string"
      },
