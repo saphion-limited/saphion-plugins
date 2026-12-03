@@ -11853,6 +11853,54 @@
     "type": "object"
    }
   },
+  "hazard_add": {
+   "choices": {},
+   "doors": [
+    "beacon"
+   ],
+   "family": "group_hazard_add",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "activity": {
+      "default": "",
+      "maxLength": 2000,
+      "type": "string"
+     },
+     "controls": {
+      "default": "",
+      "maxLength": 20000,
+      "type": "string"
+     },
+     "description": {
+      "maxLength": 240,
+      "minLength": 1,
+      "type": "string"
+     },
+     "hazard": {
+      "default": "",
+      "maxLength": 2000,
+      "type": "string"
+     },
+     "resource": {
+      "default": "",
+      "maxLength": 400,
+      "type": "string"
+     },
+     "risk_after": {
+      "default": "",
+      "maxLength": 200,
+      "type": "string"
+     },
+     "risk_before": {
+      "default": "",
+      "maxLength": 200,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   }
+  },
   "hold_table": {
    "choices": {},
    "doors": [
