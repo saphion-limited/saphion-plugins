@@ -11984,6 +11984,7 @@
    "choices": {
     "account_type": [
      "admin",
+     "guest",
      "member"
     ],
     "act": [
@@ -12126,7 +12127,8 @@
       "default": "member",
       "enum": [
        "admin",
-       "member"
+       "member",
+       "guest"
       ],
       "type": "string"
      },
@@ -12161,7 +12163,8 @@
          "default": "member",
          "enum": [
           "admin",
-          "member"
+          "member",
+          "guest"
          ],
          "type": "string"
         },
@@ -12324,6 +12327,7 @@
    "choices": {
     "account_type": [
      "admin",
+     "guest",
      "member"
     ],
     "act": [
@@ -12603,7 +12607,8 @@
      "account_type": {
       "enum": [
        "admin",
-       "member"
+       "member",
+       "guest"
       ],
       "type": "string"
      },
@@ -17354,8 +17359,7 @@
      "set"
     ],
     "preset": [
-     "leadership",
-     "people-admin"
+     "leadership"
     ]
    },
    "doors": [
@@ -17646,40 +17650,17 @@
      "powers": {
       "items": {
        "enum": [
-        "use_notetaker",
-        "see_people_work_their_teams",
-        "see_people_work_everyone",
-        "see_availability_their_teams",
-        "see_availability_everyone",
-        "see_workload_their_teams",
-        "see_workload_everyone",
-        "see_activity_their_teams",
-        "see_activity_everyone",
-        "manage_team_members_their_teams",
-        "manage_team_members_everyone",
-        "set_working_hours_their_teams",
-        "set_working_hours_everyone",
-        "invite_people",
-        "remove_people",
-        "view_every_project",
-        "comment_on_every_project",
-        "edit_every_project",
-        "create_projects",
         "create_workspaces",
-        "set_default_tabs",
+        "create_projects",
+        "share_with_organisation",
+        "share_with_guest",
+        "manage_templates",
+        "share_by_public_link",
         "manage_fields",
         "manage_organisation_automations",
-        "manage_templates",
-        "share_with_organisation",
-        "manage_billing",
-        "change_due_dates",
-        "view_contacts",
-        "create_contacts",
-        "edit_contacts",
-        "view_companies",
-        "create_companies",
-        "edit_companies",
-        "turn_off_notifications"
+        "set_default_tabs",
+        "use_notetaker",
+        "see_work_of_people_everyone"
        ],
        "type": "string"
       },
@@ -17687,10 +17668,7 @@
       "type": "array"
      },
      "preset": {
-      "enum": [
-       "leadership",
-       "people-admin"
-      ],
+      "const": "leadership",
       "type": "string"
      },
      "token": {
@@ -18535,6 +18513,7 @@
      "archive",
      "create",
      "decide_proposal",
+     "delete",
      "duplicate",
      "order_tabs",
      "remove_tab",
@@ -18863,6 +18842,7 @@
         "act": {
          "enum": [
           "use_tabs_as_default",
+          "delete",
           "archive",
           "restore"
          ]
@@ -19015,28 +18995,6 @@
            "share_role"
           ]
          }
-        },
-        {
-         "if": {
-          "properties": {
-           "share_role": {
-            "enum": [
-             "contributor",
-             "viewer"
-            ]
-           }
-          },
-          "required": [
-           "share_role"
-          ]
-         },
-         "then": {
-          "properties": {
-           "share_capabilities": {
-            "maxItems": 0
-           }
-          }
-         }
         }
        ],
        "propertyNames": {
@@ -19049,7 +19007,6 @@
          "fields",
          "share_people_continuation_refs",
          "share_teams_continuation_refs",
-         "share_capabilities",
          "share_role"
         ]
        },
@@ -19075,6 +19032,7 @@
        "set_default_tabs",
        "reset_default_tabs",
        "duplicate",
+       "delete",
        "archive",
        "restore"
       ],
@@ -19198,16 +19156,6 @@
       "default": "",
       "maxLength": 64,
       "type": "string"
-     },
-     "share_capabilities": {
-      "items": {
-       "enum": [
-        "manage_projects",
-        "manage_automations"
-       ],
-       "type": "string"
-      },
-      "type": "array"
      },
      "share_people_continuation_refs": {
       "items": {
@@ -22268,10 +22216,6 @@
     "if_name_taken": [
      "keep_both",
      "replace"
-    ],
-    "visibility": [
-     "item",
-     "private"
     ]
    },
    "doors": [
@@ -22702,8 +22646,7 @@
          "act",
          "description",
          "record_continuation_refs",
-         "email_continuation_ref",
-         "visibility"
+         "email_continuation_ref"
         ]
        },
        "required": [
@@ -22994,14 +22937,6 @@
       },
       "minProperties": 1,
       "type": "object"
-     },
-     "visibility": {
-      "default": "item",
-      "enum": [
-       "item",
-       "private"
-      ],
-      "type": "string"
      }
     },
     "required": [
@@ -26563,11 +26498,8 @@
      "give",
      "hand_to_organisation",
      "invited",
-     "join",
      "organisation",
-     "place",
      "revoke_form_link",
-     "stop_sharing_chat",
      "transfer",
      "withdraw"
     ],
@@ -26631,28 +26563,6 @@
            ]
           }
          ]
-        },
-        {
-         "if": {
-          "properties": {
-           "role": {
-            "enum": [
-             "contributor",
-             "viewer"
-            ]
-           }
-          },
-          "required": [
-           "role"
-          ]
-         },
-         "then": {
-          "properties": {
-           "capabilities": {
-            "maxItems": 0
-           }
-          }
-         }
         }
        ],
        "propertyNames": {
@@ -26662,8 +26572,7 @@
          "items_continuation_refs",
          "people_continuation_refs",
          "teams_continuation_refs",
-         "role",
-         "capabilities"
+         "role"
         ]
        },
        "required": [
@@ -26734,10 +26643,7 @@
         "act": {
          "enum": [
           "organisation",
-          "place",
-          "invited",
-          "join",
-          "hand_to_organisation"
+          "invited"
          ]
         }
        },
@@ -26750,11 +26656,11 @@
         "enum": [
          "act",
          "description",
-         "items_continuation_refs"
+         "resource_continuation_ref"
         ]
        },
        "required": [
-        "items_continuation_refs"
+        "resource_continuation_ref"
        ]
       }
      },
@@ -26783,6 +26689,32 @@
        "required": [
         "items_continuation_refs",
         "person_continuation_ref"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "hand_to_organisation"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "items_continuation_refs"
+        ]
+       },
+       "required": [
+        "items_continuation_refs"
        ]
       }
      },
@@ -26907,28 +26839,6 @@
        "properties": {
         "act": {
          "enum": [
-          "stop_sharing_chat"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description"
-        ]
-       }
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
           "answer_request"
          ]
         }
@@ -26943,6 +26853,7 @@
          "act",
          "description",
          "items_continuation_refs",
+         "role",
          "person_continuation_ref",
          "accepted"
         ]
@@ -26964,30 +26875,16 @@
        "give",
        "withdraw",
        "organisation",
-       "place",
        "invited",
-       "join",
        "transfer",
        "hand_to_organisation",
        "form_access",
        "answer_item_invitation",
        "form_link",
        "revoke_form_link",
-       "stop_sharing_chat",
        "answer_request"
       ],
       "type": "string"
-     },
-     "capabilities": {
-      "items": {
-       "enum": [
-        "manage_automations",
-        "manage_projects"
-       ],
-       "type": "string"
-      },
-      "maxItems": 8,
-      "type": "array"
      },
      "description": {
       "maxLength": 240,
@@ -27058,6 +26955,9 @@
       "type": "string"
      },
      "record_continuation_ref": {
+      "type": "string"
+     },
+     "resource_continuation_ref": {
       "type": "string"
      },
      "role": {
@@ -27304,48 +27204,6 @@
     },
     "required": [
      "skills"
-    ],
-    "type": "object"
-   }
-  },
-  "support_reply": {
-   "choices": {
-    "close_as": [
-     "done",
-     "not_changing"
-    ]
-   },
-   "doors": [
-    "beacon"
-   ],
-   "family": "support",
-   "schema": {
-    "additionalProperties": false,
-    "properties": {
-     "close_as": {
-      "enum": [
-       "done",
-       "not_changing"
-      ],
-      "type": "string"
-     },
-     "continuation_ref": {
-      "type": "string"
-     },
-     "description": {
-      "maxLength": 240,
-      "minLength": 1,
-      "type": "string"
-     },
-     "message": {
-      "maxLength": 20000,
-      "minLength": 1,
-      "type": "string"
-     }
-    },
-    "required": [
-     "message",
-     "continuation_ref"
     ],
     "type": "object"
    }
