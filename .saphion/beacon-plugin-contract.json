@@ -552,7 +552,6 @@
         "comment.deleted",
         "page.mentioned",
         "page.written",
-        "page.write_failed",
         "email.linked",
         "phase.changed",
         "review.requested",
@@ -573,6 +572,7 @@
         "scheduled_task.run_opened",
         "automation.notified",
         "automation.run_needs_attention",
+        "automation.run_finished",
         "automation.rule_paused",
         "automation.tool_approval_requested",
         "automation.approval_requested",
@@ -1280,12 +1280,33 @@
     "type": "object"
    }
   },
-  "archive_list": {
+  "archive_read.read_archive": {
    "choices": {
-    "product": [
-     "crm",
-     "rams",
-     "tenders"
+    "kind": [
+     "",
+     "automation_rule",
+     "board",
+     "board_section",
+     "board_template",
+     "board_view",
+     "comment",
+     "conversation",
+     "custom_connector",
+     "form",
+     "materialised_file_byte",
+     "native_working_file",
+     "native_working_value",
+     "organisation_choice",
+     "organisation_field",
+     "organisation_record",
+     "page",
+     "plugin_source",
+     "project",
+     "project_field",
+     "role",
+     "skill",
+     "team_group",
+     "template_asset_residue"
     ],
     "view": [
      "archive",
@@ -1295,34 +1316,69 @@
    "doors": [
     "routed"
    ],
-   "family": "archive",
+   "family": "group_archive_read",
    "schema": {
     "additionalProperties": false,
     "properties": {
-     "by": {
+     "by_continuation_ref": {
       "default": "",
+      "maxLength": 120,
       "type": "string"
      },
-     "product": {
+     "kind": {
       "default": "",
       "enum": [
-       "tenders",
-       "rams",
-       "crm"
+       "",
+       "native_working_file",
+       "native_working_value",
+       "page",
+       "materialised_file_byte",
+       "template_asset_residue",
+       "conversation",
+       "project",
+       "board",
+       "board_view",
+       "board_section",
+       "form",
+       "organisation_record",
+       "automation_rule",
+       "team_group",
+       "organisation_field",
+       "organisation_choice",
+       "project_field",
+       "comment",
+       "skill",
+       "plugin_source",
+       "board_template",
+       "role",
+       "custom_connector"
       ],
       "type": "string"
      },
-     "query": {
-      "default": "",
-      "maxLength": 500,
+     "product": {
+      "maxLength": 120,
       "type": "string"
      },
-     "record_class": {
+     "record_class_continuation_ref": {
       "default": "",
       "maxLength": 170,
       "type": "string"
      },
+     "search": {
+      "default": "",
+      "maxLength": 255,
+      "type": "string"
+     },
+     "since": {
+      "maxLength": 64,
+      "type": "string"
+     },
+     "until": {
+      "maxLength": 64,
+      "type": "string"
+     },
      "view": {
+      "default": "archive",
       "enum": [
        "archive",
        "bin"
@@ -1330,9 +1386,6 @@
       "type": "string"
      }
     },
-    "required": [
-     "view"
-    ],
     "type": "object"
    }
   },
@@ -3331,24 +3384,32 @@
         "type": "array"
        },
        "kind": {
-        "enum": [
-         "record_created",
-         "record_changed",
-         "field_changed",
-         "assigned",
-         "date_arrives",
-         "on_schedule",
-         "review_decided",
-         "dependency_met",
-         "becomes_eligible",
-         "button_clicked",
-         "record_absent",
-         "connection_event",
-         "product_event",
-         "becomes_behind",
-         "back_on_track"
-        ],
-        "type": "string"
+        "anyOf": [
+         {
+          "enum": [
+           "record_created",
+           "record_changed",
+           "field_changed",
+           "assigned",
+           "date_arrives",
+           "on_schedule",
+           "review_decided",
+           "dependency_met",
+           "becomes_eligible",
+           "button_clicked",
+           "record_absent",
+           "connection_event",
+           "product_event",
+           "becomes_behind",
+           "back_on_track"
+          ],
+          "type": "string"
+         },
+         {
+          "const": "",
+          "type": "string"
+         }
+        ]
        },
        "link_field": {
         "pattern": "^[a-z][a-z0-9_]{0,63}$",
@@ -3670,9 +3731,6 @@
         "type": "string"
        }
       },
-      "required": [
-       "kind"
-      ],
       "type": "object"
      }
     },
@@ -5538,6 +5596,41 @@
     "type": "object"
    }
   },
+  "capability_read": {
+   "choices": {
+    "act": [
+     "connector_to_connect",
+     "skill_to_turn_on"
+    ]
+   },
+   "doors": [
+    "beacon",
+    "codeact"
+   ],
+   "family": "group_capability_read",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "act": {
+      "enum": [
+       "skill_to_turn_on",
+       "connector_to_connect"
+      ],
+      "type": "string"
+     },
+     "asked": {
+      "maxLength": 120,
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "act",
+     "asked"
+    ],
+    "type": "object"
+   }
+  },
   "chart_display": {
    "doors": [
     "beacon"
@@ -7081,9 +7174,6 @@
     "properties": {
      "continuation_ref": {
       "type": "string"
-     },
-     "subject_continuation_ref": {
-      "type": "string"
      }
     },
     "required": [
@@ -7381,9 +7471,6 @@
       "default": "",
       "maxLength": 200,
       "type": "string"
-     },
-     "subject_continuation_ref": {
-      "type": "string"
      }
     },
     "type": "object"
@@ -7413,6 +7500,210 @@
     "beacon"
    ],
    "family": "host"
+  },
+  "discovery_read": {
+   "choices": {
+    "act": [
+     "boards_of_project_records",
+     "search",
+     "search_more_of_one_kind"
+    ],
+    "kind": [
+     "apps",
+     "chats",
+     "dashboards",
+     "files",
+     "pages",
+     "people",
+     "projects",
+     "records",
+     "whiteboards",
+     "workspaces"
+    ]
+   },
+   "doors": [
+    "beacon",
+    "codeact"
+   ],
+   "family": "group_discovery_read",
+   "schema": {
+    "additionalProperties": false,
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "search"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "properties": {
+        "query": {
+         "maxLength": 200,
+         "type": "string"
+        }
+       },
+       "propertyNames": {
+        "enum": [
+         "act",
+         "query",
+         "kinds",
+         "classes",
+         "product"
+        ]
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "search_more_of_one_kind"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "properties": {
+        "query": {
+         "maxLength": 200,
+         "minLength": 1,
+         "type": "string"
+        }
+       },
+       "propertyNames": {
+        "enum": [
+         "act",
+         "query",
+         "classes",
+         "product",
+         "kind",
+         "after"
+        ]
+       },
+       "required": [
+        "query",
+        "kind",
+        "after"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "boards_of_project_records"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "record_class_continuation_ref",
+         "without",
+         "inside"
+        ]
+       }
+      }
+     }
+    ],
+    "properties": {
+     "act": {
+      "enum": [
+       "search",
+       "search_more_of_one_kind",
+       "boards_of_project_records"
+      ],
+      "type": "string"
+     },
+     "after": {
+      "maxLength": 2048,
+      "type": "string"
+     },
+     "classes": {
+      "default": "",
+      "maxLength": 400,
+      "type": "string"
+     },
+     "inside": {
+      "default": false,
+      "type": "boolean"
+     },
+     "kind": {
+      "enum": [
+       "chats",
+       "pages",
+       "dashboards",
+       "whiteboards",
+       "projects",
+       "workspaces",
+       "people",
+       "records",
+       "files",
+       "apps"
+      ],
+      "type": "string"
+     },
+     "kinds": {
+      "default": "",
+      "maxLength": 200,
+      "type": "string"
+     },
+     "product": {
+      "default": "",
+      "maxLength": 100,
+      "type": "string"
+     },
+     "query": {
+      "anyOf": [
+       {
+        "maxLength": 200,
+        "type": "string"
+       },
+       {
+        "maxLength": 200,
+        "minLength": 1,
+        "type": "string"
+       }
+      ]
+     },
+     "record_class_continuation_ref": {
+      "default": "",
+      "maxLength": 64,
+      "type": "string"
+     },
+     "without": {
+      "default": [],
+      "items": {
+       "maxLength": 64,
+       "minLength": 1,
+       "type": "string"
+      },
+      "maxItems": 200,
+      "type": "array"
+     }
+    },
+    "required": [
+     "act"
+    ],
+    "type": "object"
+   }
   },
   "document_change": {
    "choices": {
@@ -11093,9 +11384,6 @@
       ],
       "type": "string"
      },
-     "subject": {
-      "type": "string"
-     },
      "team_today": {
       "type": "boolean"
      },
@@ -14518,69 +14806,6 @@
     "type": "object"
    }
   },
-  "my_settings": {
-   "choices": {
-    "act": [
-     "star",
-     "starred",
-     "unstar"
-    ]
-   },
-   "doors": [
-    "beacon",
-    "codeact"
-   ],
-   "family": "group_my_settings",
-   "schema": {
-    "additionalProperties": false,
-    "allOf": [
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "star",
-          "unstar",
-          "starred"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "required": [
-        "resource_continuation_ref"
-       ]
-      }
-     }
-    ],
-    "properties": {
-     "act": {
-      "enum": [
-       "star",
-       "unstar",
-       "starred"
-      ],
-      "type": "string"
-     },
-     "description": {
-      "maxLength": 240,
-      "minLength": 1,
-      "type": "string"
-     },
-     "resource_continuation_ref": {
-      "type": "string"
-     }
-    },
-    "required": [
-     "act",
-     "resource_continuation_ref"
-    ],
-    "type": "object"
-   }
-  },
   "my_settings_change": {
    "choices": {
     "accent": [
@@ -14603,8 +14828,10 @@
      "put_back_notifications",
      "read",
      "remove_my_picture",
+     "star",
      "unfollow",
-     "unread"
+     "unread",
+     "unstar"
     ],
     "channel": [
      "email",
@@ -14837,6 +15064,8 @@
        "properties": {
         "act": {
          "enum": [
+          "star",
+          "unstar",
           "follow"
          ]
         }
@@ -15556,6 +15785,8 @@
        "unread",
        "cleared",
        "put_back_notifications",
+       "star",
+       "unstar",
        "follow",
        "notification_choices",
        "my_presence",
@@ -15947,6 +16178,35 @@
     },
     "required": [
      "act"
+    ],
+    "type": "object"
+   }
+  },
+  "my_settings_read": {
+   "choices": {
+    "act": [
+     "starred"
+    ]
+   },
+   "doors": [
+    "beacon",
+    "codeact"
+   ],
+   "family": "group_my_settings_read",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "act": {
+      "const": "starred",
+      "default": "starred",
+      "type": "string"
+     },
+     "resource_continuation_ref": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "resource_continuation_ref"
     ],
     "type": "object"
    }
@@ -17739,20 +17999,35 @@
     "type": "object"
    }
   },
-  "place_lookup": {
-   "choices": {},
+  "places_map": {
+   "doors": [
+    "beacon"
+   ],
+   "family": "host"
+  },
+  "places_read": {
+   "choices": {
+    "act": [
+     "lookup_places"
+    ]
+   },
    "doors": [
     "beacon",
     "codeact"
    ],
-   "family": "places",
+   "family": "group_places_read",
    "schema": {
     "additionalProperties": false,
     "properties": {
+     "act": {
+      "const": "lookup_places",
+      "default": "lookup_places",
+      "type": "string"
+     },
      "country_code": {
       "default": "",
       "maxLength": 2,
-      "pattern": "^(?:[A-Za-z]{2})?$",
+      "pattern": "^(?:(?:[A-Za-z]{2})?)$",
       "type": "string"
      },
      "near": {
@@ -17771,12 +18046,6 @@
     ],
     "type": "object"
    }
-  },
-  "places_map": {
-   "doors": [
-    "beacon"
-   ],
-   "family": "host"
   },
   "planradar_forms_list": {
    "choices": {},
@@ -27129,6 +27398,104 @@
     "type": "object"
    }
   },
+  "source_branding_read": {
+   "choices": {
+    "act": [
+     "get_source_favicon_by_domain",
+     "get_source_illustration"
+    ]
+   },
+   "doors": [
+    "beacon",
+    "codeact"
+   ],
+   "family": "group_source_branding_read",
+   "schema": {
+    "additionalProperties": false,
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "get_source_favicon_by_domain"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "domain"
+        ]
+       },
+       "required": [
+        "domain"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "get_source_illustration"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "conversation_continuation_ref",
+         "asset_id"
+        ]
+       },
+       "required": [
+        "conversation_continuation_ref",
+        "asset_id"
+       ]
+      }
+     }
+    ],
+    "properties": {
+     "act": {
+      "enum": [
+       "get_source_favicon_by_domain",
+       "get_source_illustration"
+      ],
+      "type": "string"
+     },
+     "asset_id": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+     },
+     "conversation_continuation_ref": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+     },
+     "domain": {
+      "maxLength": 253,
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "act"
+    ],
+    "type": "object"
+   }
+  },
   "staff_organisation_read": {
    "choices": {},
    "doors": [
@@ -27155,58 +27522,6 @@
     "beacon"
    ],
    "family": "host"
-  },
-  "suggest_connector": {
-   "choices": {},
-   "doors": [
-    "beacon"
-   ],
-   "family": "capability_suggestions",
-   "schema": {
-    "additionalProperties": false,
-    "properties": {
-     "connectors": {
-      "items": {
-       "maxLength": 120,
-       "minLength": 1,
-       "type": "string"
-      },
-      "maxItems": 5,
-      "minItems": 1,
-      "type": "array"
-     }
-    },
-    "required": [
-     "connectors"
-    ],
-    "type": "object"
-   }
-  },
-  "suggest_skill": {
-   "choices": {},
-   "doors": [
-    "beacon"
-   ],
-   "family": "capability_suggestions",
-   "schema": {
-    "additionalProperties": false,
-    "properties": {
-     "skills": {
-      "items": {
-       "maxLength": 120,
-       "minLength": 1,
-       "type": "string"
-      },
-      "maxItems": 5,
-      "minItems": 1,
-      "type": "array"
-     }
-    },
-    "required": [
-     "skills"
-    ],
-    "type": "object"
-   }
   },
   "support_request": {
    "choices": {
