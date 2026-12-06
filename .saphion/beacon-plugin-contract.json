@@ -5637,63 +5637,6 @@
    ],
    "family": "host"
   },
-  "chat_find": {
-   "choices": {},
-   "doors": [
-    "routed"
-   ],
-   "family": "chat_recall",
-   "schema": {
-    "additionalProperties": false,
-    "properties": {
-     "after": {
-      "default": "",
-      "maxLength": 64,
-      "type": "string"
-     },
-     "before": {
-      "default": "",
-      "maxLength": 64,
-      "type": "string"
-     },
-     "query": {
-      "default": "",
-      "maxLength": 500,
-      "type": "string"
-     }
-    },
-    "type": "object"
-   }
-  },
-  "chat_read": {
-   "choices": {},
-   "doors": [
-    "routed"
-   ],
-   "family": "chat_recall",
-   "schema": {
-    "additionalProperties": false,
-    "properties": {
-     "at": {
-      "default": "",
-      "maxLength": 160,
-      "type": "string"
-     },
-     "continuation_ref": {
-      "type": "string"
-     },
-     "text": {
-      "default": "",
-      "maxLength": 400,
-      "type": "string"
-     }
-    },
-    "required": [
-     "continuation_ref"
-    ],
-    "type": "object"
-   }
-  },
   "closing_question": {
    "choices": {},
    "doors": [
@@ -5812,321 +5755,82 @@
     "type": "object"
    }
   },
-  "conversation_post": {
+  "conversations_read.chat_read": {
+   "choices": {},
+   "doors": [
+    "routed"
+   ],
+   "family": "group_conversations_read",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "at": {
+      "maximum": 10000000,
+      "minimum": 0,
+      "type": "integer"
+     },
+     "chat_continuation_ref": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+     },
+     "words": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "chat_continuation_ref"
+    ],
+    "type": "object"
+   }
+  },
+  "conversations_read.chats_find": {
+   "choices": {},
+   "doors": [
+    "routed"
+   ],
+   "family": "group_conversations_read",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "after": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+     },
+     "before": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+     },
+     "words": {
+      "maxLength": 200,
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "type": "object"
+   }
+  },
+  "creation_comment_change": {
    "choices": {
     "act": [
-     "comment",
-     "delete",
-     "edit",
-     "pin",
-     "react",
      "react_block",
+     "reply",
      "resolve",
-     "restore",
-     "update"
+     "start"
     ]
    },
    "doors": [
     "beacon",
     "codeact"
    ],
-   "family": "record_updates",
+   "family": "group_creation_comment_change",
    "schema": {
     "additionalProperties": false,
     "allOf": [
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "update"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "allOf": [
-        {
-         "anyOf": [
-          {
-           "required": [
-            "continuation_ref"
-           ]
-          },
-          {
-           "required": [
-            "update_continuation_ref"
-           ]
-          }
-         ]
-        }
-       ],
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description",
-         "continuation_ref",
-         "body",
-         "file_continuation_refs",
-         "update_continuation_ref"
-        ]
-       },
-       "required": [
-        "body"
-       ]
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "comment"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "allOf": [
-        {
-         "oneOf": [
-          {
-           "required": [
-            "thread"
-           ]
-          },
-          {
-           "required": [
-            "block"
-           ]
-          },
-          {
-           "properties": {
-            "whole_document": {
-             "const": true
-            }
-           },
-           "required": [
-            "whole_document"
-           ]
-          }
-         ]
-        },
-        {
-         "dependentRequired": {
-          "quote": [
-           "block"
-          ]
-         }
-        },
-        {
-         "anyOf": [
-          {
-           "required": [
-            "continuation_ref"
-           ]
-          },
-          {
-           "required": [
-            "thread"
-           ]
-          }
-         ]
-        }
-       ],
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description",
-         "continuation_ref",
-         "body",
-         "file_continuation_refs",
-         "thread",
-         "block",
-         "whole_document",
-         "quote"
-        ]
-       },
-       "required": [
-        "body"
-       ]
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "edit"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description",
-         "continuation_ref",
-         "body",
-         "update_continuation_ref"
-        ]
-       },
-       "required": [
-        "update_continuation_ref",
-        "body"
-       ]
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "delete",
-          "restore"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description",
-         "continuation_ref",
-         "update_continuation_ref"
-        ]
-       },
-       "required": [
-        "update_continuation_ref"
-       ]
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "pin"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description",
-         "continuation_ref",
-         "update_continuation_ref",
-         "pinned"
-        ]
-       },
-       "required": [
-        "update_continuation_ref"
-       ]
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "react"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description",
-         "continuation_ref",
-         "update_continuation_ref",
-         "emoji"
-        ]
-       },
-       "required": [
-        "update_continuation_ref",
-        "emoji"
-       ]
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "resolve"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "allOf": [
-        {
-         "anyOf": [
-          {
-           "required": [
-            "continuation_ref"
-           ]
-          },
-          {
-           "required": [
-            "thread"
-           ]
-          }
-         ]
-        },
-        {
-         "anyOf": [
-          {
-           "required": [
-            "thread"
-           ]
-          },
-          {
-           "required": [
-            "thread"
-           ]
-          }
-         ]
-        }
-       ],
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description",
-         "continuation_ref",
-         "thread",
-         "resolved"
-        ]
-       }
-      }
-     },
      {
       "if": {
        "properties": {
@@ -6145,16 +5849,135 @@
         "enum": [
          "act",
          "description",
-         "continuation_ref",
+         "document_continuation_ref",
          "block",
-         "quote",
-         "emoji"
+         "emoji",
+         "quote"
         ]
        },
        "required": [
-        "continuation_ref",
+        "document_continuation_ref",
         "block",
         "emoji"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "resolve"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "thread_continuation_ref",
+         "resolved"
+        ]
+       },
+       "required": [
+        "thread_continuation_ref"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "reply"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "thread_continuation_ref",
+         "body",
+         "file_continuation_refs"
+        ]
+       },
+       "required": [
+        "thread_continuation_ref",
+        "body"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "start"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "allOf": [
+        {
+         "dependentRequired": {
+          "quote": [
+           "block"
+          ]
+         },
+         "oneOf": [
+          {
+           "properties": {
+            "block": {
+             "minLength": 1
+            }
+           },
+           "required": [
+            "block"
+           ]
+          },
+          {
+           "properties": {
+            "whole_document": {
+             "const": true
+            }
+           },
+           "required": [
+            "whole_document"
+           ]
+          }
+         ]
+        }
+       ],
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "document_continuation_ref",
+         "block",
+         "quote",
+         "body",
+         "file_continuation_refs",
+         "whole_document"
+        ]
+       },
+       "required": [
+        "document_continuation_ref",
+        "body"
        ]
       }
      }
@@ -6162,15 +5985,10 @@
     "properties": {
      "act": {
       "enum": [
-       "update",
-       "comment",
-       "edit",
-       "delete",
-       "restore",
-       "pin",
-       "react",
+       "react_block",
        "resolve",
-       "react_block"
+       "reply",
+       "start"
       ],
       "type": "string"
      },
@@ -6181,15 +5999,16 @@
       "type": "string"
      },
      "body": {
+      "maxLength": 1000000,
       "minLength": 1,
-      "type": "string"
-     },
-     "continuation_ref": {
       "type": "string"
      },
      "description": {
       "maxLength": 240,
       "minLength": 1,
+      "type": "string"
+     },
+     "document_continuation_ref": {
       "type": "string"
      },
      "emoji": {
@@ -6204,11 +6023,8 @@
       "maxItems": 20,
       "type": "array"
      },
-     "pinned": {
-      "default": true,
-      "type": "boolean"
-     },
      "quote": {
+      "default": "",
       "maxLength": 2000,
       "minLength": 1,
       "type": "string"
@@ -6217,17 +6033,13 @@
       "default": true,
       "type": "boolean"
      },
-     "thread": {
-      "maxLength": 170,
+     "thread_continuation_ref": {
+      "maxLength": 128,
       "minLength": 1,
-      "saphion.issued_references": true,
-      "type": "string"
-     },
-     "update_continuation_ref": {
       "type": "string"
      },
      "whole_document": {
-      "const": true,
+      "default": false,
       "type": "boolean"
      }
     },
@@ -10794,7 +10606,6 @@
      "board",
      "chat",
      "condition",
-     "customer",
      "dashboard",
      "data_source",
      "document",
@@ -11292,7 +11103,6 @@
        "bin",
        "board",
        "chat",
-       "customer",
        "dashboard",
        "data_source",
        "document",
@@ -12223,28 +12033,39 @@
     "type": "object"
    }
   },
-  "image_generate": {
+  "image_change": {
    "choices": {
+    "act": [
+     "generate"
+    ],
     "format": [
      "landscape",
-     "portrait"
+     "portrait",
+     "square"
     ]
    },
    "doors": [
     "beacon",
     "codeact"
    ],
-   "family": "images",
+   "family": "group_image_change",
    "schema": {
     "additionalProperties": false,
     "properties": {
+     "act": {
+      "const": "generate",
+      "default": "generate",
+      "type": "string"
+     },
      "description": {
       "maxLength": 240,
       "minLength": 1,
       "type": "string"
      },
      "format": {
+      "default": "square",
       "enum": [
+       "square",
        "portrait",
        "landscape"
       ],
@@ -12254,6 +12075,8 @@
       "type": "string"
      },
      "project_continuation_ref": {
+      "maxLength": 170,
+      "minLength": 1,
       "type": "string"
      },
      "prompt": {
@@ -12527,7 +12350,7 @@
    "doors": [
     "routed"
    ],
-   "family": "calendars",
+   "family": "invitations",
    "schema": {
     "additionalProperties": false,
     "properties": {
@@ -12545,7 +12368,7 @@
    "doors": [
     "routed"
    ],
-   "family": "calendars",
+   "family": "invitations",
    "schema": {
     "additionalProperties": false,
     "properties": {
@@ -17569,6 +17392,247 @@
     "type": "object"
    }
   },
+  "organisation_update_change": {
+   "choices": {
+    "act": [
+     "delete",
+     "edit",
+     "pin",
+     "post",
+     "react",
+     "reply",
+     "restore"
+    ]
+   },
+   "doors": [
+    "beacon",
+    "codeact"
+   ],
+   "family": "group_organisation_update_change",
+   "schema": {
+    "additionalProperties": false,
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "post"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "record_continuation_ref",
+         "body",
+         "file_continuation_refs"
+        ]
+       },
+       "required": [
+        "record_continuation_ref",
+        "body"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "delete",
+          "restore"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "entry_continuation_ref"
+        ]
+       },
+       "required": [
+        "entry_continuation_ref"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "edit"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "body",
+         "entry_continuation_ref"
+        ]
+       },
+       "required": [
+        "body",
+        "entry_continuation_ref"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "pin"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "entry_continuation_ref",
+         "pinned"
+        ]
+       },
+       "required": [
+        "entry_continuation_ref"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "react"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "entry_continuation_ref",
+         "emoji"
+        ]
+       },
+       "required": [
+        "entry_continuation_ref",
+        "emoji"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "reply"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "body",
+         "file_continuation_refs",
+         "entry_continuation_ref"
+        ]
+       },
+       "required": [
+        "body",
+        "entry_continuation_ref"
+       ]
+      }
+     }
+    ],
+    "properties": {
+     "act": {
+      "enum": [
+       "post",
+       "delete",
+       "edit",
+       "pin",
+       "react",
+       "reply",
+       "restore"
+      ],
+      "type": "string"
+     },
+     "body": {
+      "maxLength": 1000000,
+      "type": "string"
+     },
+     "description": {
+      "maxLength": 240,
+      "minLength": 1,
+      "type": "string"
+     },
+     "emoji": {
+      "maxLength": 64,
+      "type": "string"
+     },
+     "entry_continuation_ref": {
+      "type": "string"
+     },
+     "file_continuation_refs": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 20,
+      "type": "array"
+     },
+     "pinned": {
+      "default": true,
+      "type": "boolean"
+     },
+     "record_continuation_ref": {
+      "maxLength": 160,
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "act"
+    ],
+    "type": "object"
+   }
+  },
   "people_find": {
    "choices": {},
    "doors": [
@@ -17948,7 +18012,7 @@
    "doors": [
     "routed"
    ],
-   "family": "calendars",
+   "family": "permissions",
    "schema": {
     "additionalProperties": false,
     "properties": {
@@ -17966,7 +18030,7 @@
    "doors": [
     "routed"
    ],
-   "family": "calendars",
+   "family": "permissions",
    "schema": {
     "additionalProperties": false,
     "properties": {
@@ -25810,7 +25874,7 @@
    "doors": [
     "routed"
    ],
-   "family": "calendars",
+   "family": "roles",
    "schema": {
     "additionalProperties": false,
     "properties": {
@@ -25828,7 +25892,7 @@
    "doors": [
     "routed"
    ],
-   "family": "calendars",
+   "family": "roles",
    "schema": {
     "additionalProperties": false,
     "properties": {
@@ -27493,27 +27557,6 @@
     "required": [
      "act"
     ],
-    "type": "object"
-   }
-  },
-  "staff_organisation_read": {
-   "choices": {},
-   "doors": [
-    "routed"
-   ],
-   "family": "staff_organisations",
-   "schema": {
-    "additionalProperties": false,
-    "properties": {
-     "continuation_ref": {
-      "type": "string"
-     },
-     "query": {
-      "default": "",
-      "maxLength": 500,
-      "type": "string"
-     }
-    },
     "type": "object"
    }
   },
