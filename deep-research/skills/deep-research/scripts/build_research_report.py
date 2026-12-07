@@ -37,9 +37,11 @@ NO_FINDING = ("question", "what this means", "method", "what could not be establ
 RUN = re.compile(rf"((?:\s*{OPEN}\d+{CLOSE})+)|\*\*(.+?)\*\*|\*(.+?)\*")
 TOKEN = re.compile(rf"{OPEN}(\d+){CLOSE}")
 SENTENCE_END = re.compile(rf"(?<=[.!?])((?:\s*{OPEN}\d+{CLOSE})*)(?=\s|$)")
+#: What counts as a web address in words: the one place's declaration (``text_contracts/links.json``), copied beside this script by its generator.
+with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "links.json"), encoding="utf-8") as declared:
+    ADDRESS = re.compile(json.load(declared)["patterns"]["address"])
 FORBIDDEN = (
-    (re.compile(r"\]\("), "a Markdown link"), (re.compile(r"!\["), "an image"),
-    (re.compile(r"(?i)\b(?:https?://|www\.)"), "a typed web address"))
+    (re.compile(r"\]\("), "a Markdown link"), (re.compile(r"!\["), "an image"), (ADDRESS, "a typed web address"))
 
 
 def blocks(markdown: str) -> list[tuple]:
