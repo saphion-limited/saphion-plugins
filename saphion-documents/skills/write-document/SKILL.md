@@ -15,4 +15,4 @@ For a document that lives in Saphion beside the chat, something the person will 
 
 When you already have the content (a short document, or one the person dictated), make it in one call: `document_change` with the act `create` and the whole content as `markdown`, in the blocks the tool lists. When the content needs research or is long, the first call of the turn is `create` with an `outline`, alone, before any search or planning: it opens the document at once. Then fill one section per call.
 
-`guide document` (`guide document.editing`, `guide document.comments` and `guide diagram` are its other topics) holds what the tool's list does not: images, widgets, mentions and links, dates, dropdowns, colours, diagrams and the craft of which block fits which content. Read it before using one of those.
+`guide document` (`guide document.editing`, `guide document.comments` and `guide document.diagram` are its other topics) holds what the tool's list does not: images, widgets, mentions and links, dates, dropdowns, colours, diagrams and the craft of which block fits which content. Read it before using one of those.
