@@ -2,7 +2,7 @@
 
     edit_spreadsheet.py WORKBOOK.xlsx 'PLAN JSON'
 
-``WORKBOOK`` is the supplied file (name it by its issued reference; it arrives as a path). The plan (``workbook_plan``) says what to change in
+``WORKBOOK`` is the supplied file (named in `input_file_ids` by its id; it arrives as a path). The plan (``workbook_plan``) says what to change in
 terms of the workbook as supplied. The workbook is edited with openpyxl (``workbook_edits``), saved, recalculated by the sandbox's own
 ``recalc`` check (LibreOffice calculates, and its results are stored in this file's formulas as their cached values, nothing else is rewritten),
 and read back (``workbook_audit``) against the supplied one. The edited workbook is written to ``$SKILL_OUTPUT_DIR`` only when that proves

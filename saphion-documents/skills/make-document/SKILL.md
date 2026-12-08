@@ -20,13 +20,13 @@ and running it with `build_files`, then you look at the pages it renders before 
 hears it is ready. This procedure carries its own design guidance (section 2); load no other skill
 for the look.
 
-From `execute_code`, call `build_files` with exactly these fields: `program`, `language` (`python` or `node`), `outputs` (a list of file names, ending `.docx` or `.pdf`), `title`, `checks`, optional `render_pages` (`output`, `first`, `last`), and `input_continuation_refs` (the person's own files the program opens, and any file you change). It is a call only `execute_code` offers: `program` is the Python or Node program as one string.
+From `execute_code`, call `build_files` with exactly these fields: `program`, `language` (`python` or `node`), `outputs` (a list of file names, ending `.docx` or `.pdf`), `title`, `checks`, optional `render_pages` (`output`, `first`, `last`), and `input_file_ids` (the person's own files the program opens, and any file you change). It is a call only `execute_code` offers: `program` is the Python or Node program as one string.
 
 ## 1. What the program can reach
 
 - A run delivers up to **16 files**, each as its own card. Use a ZIP for a folder-preserving bundle.
-- The input files are every file you name in `input_continuation_refs`: a photograph, a drawing or a table the person attached,
-  or an Organisation file, each by the `continuation_ref` you were shown it under. Each is placed in the working directory under
+- The input files are every file you name in `input_file_ids`: a photograph, a drawing or a table the person attached,
+  or an Organisation file, each by its id exactly as you were shown it (an attachment's `att-…`, a file's `mf_org_…`). Each is placed in the working directory under
   its own name made safe and the result lists the names: open the picture
   there (`document.add_picture("site-photo.png", width=Inches(5))`, `reportlab` `Image`), never
   write its bytes into the program. Pictures, CSV, Excel, Word, PowerPoint and PDF, at most 15 MB
@@ -40,8 +40,8 @@ From `execute_code`, call `build_files` with exactly these fields: `program`, `l
 | Word file | Python with `python-docx` (default), or Node `docx` when you need finer numbering or table control |
 | PDF from scratch (summary, certificate, form) | Python with `reportlab` `platypus` (section 5) |
 | PDF of a document the person also edits | Build the `.docx` in one run. In a second run, convert it inside the program: `soffice --headless --convert-to pdf --outdir . file.docx`, with `HOME` set to a writable folder, and deliver the PDF |
-| Change a file | Name it in `input_continuation_refs`, open it, change it and save it under the same name: that is a new version of the same file, by code. Never rebuild from nothing or save a copy. |
-| Stamp or read a PDF | `pypdf`: open the PDF named in `input_continuation_refs` and write the stamped copy as a new output. A PDF changed in place is saved under its own name, as above. |
+| Change a file | Name it in `input_file_ids`, open it, change it and save it under the same name: that is a new version of the same file, by code. Never rebuild from nothing or save a copy. |
+| Stamp or read a PDF | `pypdf`: open the PDF named in `input_file_ids` and write the stamped copy as a new output. A PDF changed in place is saved under its own name, as above. |
 
 Give `build_files` the program, the output names, `checks: ["render_pages"]`. Add `validate_ooxml` for a `.docx` (it does not open a PDF).
 
@@ -122,7 +122,7 @@ of one declared output. Ranges are inclusive and contain at most six pages. Imag
    - a placeholder or blank left in by mistake.
 4. Fix the cause in the program and run again. Look at the new images. Stop when the pages are
    clean; re-check only what you changed.
-5. Follow each check result's `next_read` with `read` on the made file's `continuation_ref`, passing its `pages`. This reads the already-made file at its exact version. Never rebuild or replace a file
+5. Follow each check result's `next_read` with `read` on the made file's `file_id`, passing its `pages`. This reads the already-made file at its exact version. Never rebuild or replace a file
    to inspect later pages. Continue until every page has actually been shown; report any unread pages.
 
 ## 5. PDFs with reportlab

@@ -136,7 +136,7 @@ except what only a conversation holds: a well-known choice (`"folder_ref": "inbo
 calendar takes `start` and `end` (or `day`). A source names everything it reads, a Project included (`args.project`); one that omits it is
 refused. A `data-field` is a dotted path in `data`.
 
-**The app's own data.** What recurs (a daily summary) is written by Beacon, or a scheduled run, with `app_data_change`, and the app declares
+**The app's own data.** What recurs (a daily summary) is written by Beacon, or a scheduled run, with `app_change`, and the app declares
 the collection in the same block: `{"summary": {"label": "Daily summary", "app_data": "summaries", "rows": 30}}` (no `find`, no `act`).
 `saphionData.get("summary").data` is `{collection, entries, written_at}`: `entries` are `{key, value, written_at, written_by}` newest first.
 
@@ -152,7 +152,7 @@ the collection in the same block: `{"summary": {"label": "Daily summary", "app_d
 - **Name everything.** A source reads as whoever opens the app, with no conversation behind it: name
   the Project or class it reads.
 - **Data that recurs is the app's own data.** A daily summary or a status you work out is not typed
-  into the app or regenerated: `set` entries with `app_data_change` (the same key replaces its entry;
+  into the app or regenerated: `set` entries with `app_change` (the same key replaces its entry;
   use the date; `update` sets fields into one) and draw them newest first with their `written_at` as "as of". Design the app once;
   later turns and scheduled runs only write data.
 
