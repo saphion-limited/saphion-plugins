@@ -5,7 +5,7 @@ user-invocable: false
 metadata:
   outcome: "A dashboard made as an app because the person asked for an app or its data is not Saphion's: figures worked out in code, checked, drawn honestly, kept live or written as the app's own data."
   not-outcomes: |-
-    A dashboard, scorecard, KPI page or chart over Saphion's own data (Projects, Actions, records, Boards): a Saphion Dashboard made with `dashboard_change`, or a widget in the Document the person is in made with `document_change`'s `card`. Not an app.
+    A dashboard, scorecard, KPI page or chart over Saphion's own data (Projects, Actions, records, Boards): a Saphion Dashboard made with `dashboard_change`, or a widget in the Document the person is in made with `page_change`'s `card`. Not an app.
     Open, change or arrange a Dashboard the person already has: `dashboard_change`.
     A single figure, table or chart for the reply: say it, or use a chart or table widget.
     A designed app, page or calculator with no Organisation data.
@@ -15,7 +15,7 @@ metadata:
 
 A dashboard, scorecard, KPI page or chart over Saphion's own data is a Saphion Dashboard: make or change it with `dashboard_change`
 (its format is in the tool; `find` the person's data sources, then `read` one, for what they may read, and `guide dashboard.charts` or another `dashboard.` topic only when you need it), or, when the person is in a Document, add a widget to that Document with
-`document_change`'s `card`. Beacon reads one with `read`. This procedure is only for a dashboard made as an app: the person explicitly
+`page_change`'s `card`. Beacon reads one with `read`. This procedure is only for a dashboard made as an app: the person explicitly
 asked for an app, or the data is not Saphion's (figures or a file they gave you). If neither is so, stop here and make the Dashboard.
 Say it in one plain line the first time ("I'll build it as an app"), and never call the app a Dashboard. The app tool's description carries the sandbox and the live-data contract; the app design rules carry the page
 (tokens, states, controls); this procedure carries the data and the chart craft. Its files are read on demand: `read` the reference this skill's load gave, with `at` set to
@@ -45,7 +45,7 @@ the question is open (a different dashboard would answer a different question), 
   every viewer sees their own access, so a refusal is a normal state, and the figure is never typed into the page. Use this for lists, simple counts and anything
   a person should see change when they open it.
 - **Written.** Where it takes code (a join, a ratio, a trend), run the program now and write the result as the app's own data with
-  `app_data_change` (`set` one entry per day, the date as the key) and draw it newest first with its `written_at` as "as of". A later turn
+  `app_change` (`set` one entry per day, the date as the key) and draw it newest first with its `written_at` as "as of". A later turn
   or a scheduled run writes the next entry; the app is not rebuilt.
 - Never mix them silently: each figure says whether it is live or as of a date.
 

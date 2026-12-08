@@ -20,7 +20,7 @@ Building a new workbook from nothing is not this procedure's job. A `.xlsm` (mac
 
 ## 1. Read before you plan
 
-`read` the workbook (its `continuation_ref` comes with the attachment, or from `find`). Take from it, exactly as printed:
+`read` the workbook (its id comes with the attachment, or from `find`). Take from it, exactly as printed:
 
 - The sheet names, spelt and cased as they are.
 - Where each table starts and ends, and what sits directly under it: a subtotal or totals row, usually a `SUM` over the lines.
@@ -31,7 +31,7 @@ Building a new workbook from nothing is not this procedure's job. A `.xlsm` (mac
 ## 2. Plan the change, then run it once
 
 From `execute_code`, call `skill_script(skill="edit-spreadsheet", script="scripts/edit_spreadsheet.py", args=["{input_1}", <plan>],
-input_continuation_refs=[<the workbook's reference: an attachment's `continuation_ref` from its label, or a found file's `continuation_ref`>])`, the plan being one JSON object (text). The change is saved as a new version of that same workbook (a file the person uploaded is never changed: the first edit makes one working copy beside it, and every later edit updates that copy); never as a second file.
+input_file_ids=[<the workbook's id: an attachment's `att-…` from its line in the message, or a found file's `id`>])`, the plan being one JSON object (text). The change is saved as a new version of that same workbook (a file the person uploaded is never changed: the first edit makes one working copy beside it, and every later edit updates that copy); never as a second file.
 
 **Every address in the plan is as the workbook was supplied.** Do not work out where rows will land: the script moves
 every formula, name, rule, validation list, table, chart and print area for you, including what you write in the plan.
@@ -85,7 +85,7 @@ before and now, errors, the rows inserted (`first_row`, `copied_from_row`), the 
 any new cell left blank because the row it copied held a value there (fill those with a second plan on the delivered file).
 
 **A clean report proves the formulas calculate and nothing was lost, not that the numbers are right.** An off-by-one range
-gives a clean report. `read` the delivered file (its `continuation_ref` is in the result), look at the cells that matter (the
+gives a clean report. `read` the delivered file (its `file_id` is in the result), look at the cells that matter (the
 changed input's effects, the totals, the summary), and compare them with figures you work out yourself from the supplied
 values. If they differ, correct the plan and run again on the supplied workbook, never on the delivered one.
 

@@ -20,7 +20,7 @@ What a ``SKILL.md`` is judged on (each refusal names the file and the word):
 * its text: a word shaped like a tool name that no tool has (the shape is derived from the contract's own names, as the registry guard
   ``test_a_skill_names_only_tools_the_registry_offers`` always derived it) or that is a near miss of one (``document_raed``) is refused. A
   tool mentioned in backticks or by its snake_case name, followed by ``act`` and a choice, must name a choice that tool declares
-  (``document_change`` with the act ``edit``); a choice is named by backticks or by its snake_case form (a bare one-word choice is prose and is not read);
+  (``page_change`` with the act ``edit``); a choice is named by backticks or by its snake_case form (a bare one-word choice is prose and is not read);
 * its size: the name, description and body ceilings the contract carries, and the package's file count and bytes.
 
 Not judged: whether a skill's prose is good, or uses a tool well (Beacon sweeps and traces), a tool named only in a way no rule above reads (a
@@ -101,7 +101,7 @@ def unknown_tool_mentions(text: str, names: Iterable[str], known_words: Iterable
 
     A word is one when it is snake_case with its first part the family of at least three tool names (``file_``, ``app_``) and its last part
     the end of one, or when it is a near miss of a tool name, or when it is written in backticks with such a first part and no tool, input or
-    choice by that name: a tool renamed or retired (``record_structure`` once ``record_fields`` replaced it) or an identifier the model no longer
+    choice by that name: a tool renamed or retired (``record_structure`` once ``organisation_authority_read`` replaced it) or an identifier the model no longer
     sees (``file_id`` once a file is shown by its ``continuation_ref``). A word of ``known_words`` (an input or a choice some tool declares) is never
     one, so ``record_class`` and ``from_questionnaire`` are not taken for a misspelled tool. ``near_miss=False`` judges the shape alone, and ``ticked=False`` leaves out the backticked names (a caller that has no ``known_words`` to give)."""
     names = set(names)
@@ -271,10 +271,11 @@ def _act_choices(where: str, body: str, tools: Mapping[str, Mapping], properties
 
 
 def vocabulary(contract: Mapping) -> set[str]:
-    """The words the tools themselves use: every input name and every choice. A skill may say them without naming a tool."""
+    """The words the tools themselves use: every input name and every choice, and the words the contract declares (what a tool's html or text holds, such as an App's
+    source declaration). A skill may say them without naming a tool."""
     tools = contract["tools"]
     return {word for tool in tools.values() for word in (*property_names(tool.get("schema", {})), *tool.get("choices", {}),
-                                                         *(w for words in tool.get("choices", {}).values() for w in words))}
+                                                         *(w for words in tool.get("choices", {}).values() for w in words))} | set(contract.get("declared_words", ()))
 
 
 def check_skill(where: str, text: str, contract: Mapping, known: set[str] | None = None) -> list[str]:

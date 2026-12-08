@@ -18,14 +18,14 @@ slides, each carrying one idea, laid out consistently. You build it by writing a
 running it with `build_files`, then you check the file and look at the slide images before the
 person hears it is ready. This procedure carries its own design guidance (section 2).
 
-From `execute_code`, call `build_files` with exactly these fields: `program`, `language` (`python` or `node`), `outputs` (a list of file names, ending `.pptx`), `title`, `checks`, optional `render_pages` (`output`, `first`, `last`), and `input_continuation_refs` (the person's own files the program opens, and any file you change). It is a call only `execute_code` offers: `program` is the Python or Node program as one string.
+From `execute_code`, call `build_files` with exactly these fields: `program`, `language` (`python` or `node`), `outputs` (a list of file names, ending `.pptx`), `title`, `checks`, optional `render_pages` (`output`, `first`, `last`), and `input_file_ids` (the person's own files the program opens, and any file you change). It is a call only `execute_code` offers: `program` is the Python or Node program as one string.
 
 ## 1. What the program can reach
 
 - A run delivers up to **16 files**, each as its own card. No network and no installs, so no downloaded images, icons or
   fonts. A program is stopped after about a minute.
-- The input files are every file you name in `input_continuation_refs`: site photographs, drawings or tables the person attached,
-  or Organisation files, each by the `continuation_ref` you were shown it under. Each is placed in the working directory under its own name
+- The input files are every file you name in `input_file_ids`: site photographs, drawings or tables the person attached,
+  or Organisation files, each by its id exactly as you were shown it (an attachment's `att-…`, a file's `mf_org_…`). Each is placed in the working directory under its own name
   made safe and the result lists the names: put a photograph on a slide from
   there (`slide.shapes.add_picture("site-1.jpg", ...)`, `pptxgenjs` `addImage({path})`), never write its
   bytes into the program. Pictures, CSV, Excel, Word, PowerPoint and PDF, at most 15 MB each; a file you
@@ -37,7 +37,7 @@ From `execute_code`, call `build_files` with exactly these fields: `program`, `l
 | Job | Use |
 |---|---|
 | New deck | Node with `pptxgenjs` (masters, rich native charts, tables, shapes) or Python with `python-pptx` (native charts and tables too, plus text measuring with `pillow`) |
-| Change a deck | Name it in `input_continuation_refs`, open it with `pptx.Presentation`, change it and save it under the same name: that is a new version of the same file, by code. Never rebuild from nothing or save a copy. |
+| Change a deck | Name it in `input_file_ids`, open it with `pptx.Presentation`, change it and save it under the same name: that is a new version of the same file, by code. Never rebuild from nothing or save a copy. |
 
 Give `build_files` the program, the output names, `checks: ["validate_ooxml", "render_pages"]` . Both checks are mandatory.
 
@@ -155,7 +155,7 @@ The report states total slides, exact slides shown and the next native-file read
    - low contrast, a stray font, an empty placeholder, a slide dense enough to read as a report page.
 4. Fix each cause in the program (cut words, split the slide, widen the box, drop categories), never by
    shrinking text below the minimums. Run again and look at the new images.
-5. Follow `next_read` with `read` on the made file's `continuation_ref`, passing its `pages`.
+5. Follow `next_read` with `read` on the made file's `file_id`, passing its `pages`.
    Continue inspecting the already-made file until every slide has been shown. Never rebuild or replace
    it merely to inspect later slides. Deliver when validation passes and every claimed slide was inspected.
 
