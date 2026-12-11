@@ -92,4 +92,4 @@ Work through this list for every answer and fix what fails before answering:
 
 A tender response is written by Saphion's tender writer, never in chat, and you never start one: it spends the Organisation's Tenders pool, so only
 the person starts it, with **New tender** in Tenders. When asked for one, send them there with the pack. To change a response that exists, it is an
-ordinary Document: open it with `read` and edit it with `page_change`, following this procedure for what a tender answer holds.
+ordinary Document: open it with `read` and edit it with `document_change`, following this procedure for what a tender answer holds.

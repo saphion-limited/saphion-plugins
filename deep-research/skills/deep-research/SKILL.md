@@ -60,11 +60,11 @@ with what you have, saying what stayed open. An unfinished search delivers nothi
 **Keep notes after each part**, so that nothing has to be searched for twice and the report writes itself. For each question:
 
 - the takeaway, in one or two sentences;
-- the findings, each with the handle the tool result gave its source (`source_id`), what that source is, its date, and whether you read the page or only its passage;
+- the findings, each with the id the tool result gave its source (a web page: its `url`), what that source is, its date, and whether you read the page or only its passage;
 - what you infer from them, marked as yours;
 - what you could not find, and why.
 
-You cite by handle: you never need, and must never write, a title, date or address from memory.
+You cite by that id: you never need, and must never write, a title, date or address from memory.
 
 ## 4. Judge what you read
 
@@ -121,8 +121,8 @@ The answer, in one paragraph.
 - **"What this means"** is your own reasoning: what follows, what it changes, what to do next. No repeat of what came before, and no new facts: a fact belongs in a finding, with its source. One or two paragraphs.
 - **"Method"**: the scope you settled (jurisdiction, period), the searches you ran, how many pages you opened and how many search passages you used, and the date. **"What could not be established"**: anything you could not source, plainly.
   These last three need no citation.
-- **Every other sentence is a finding, and every finding is cited**: the opening paragraph, each sentence, each list item, each row of a table, and every table cell that holds a figure. A source is cited as you cite it in a reply: `[[cite:handle]]` after the sentence it supports, with the handle the
-  tool result gave for that source (`source_id`). Cite a claim with the sources that support it; a sentence no source supports does not
+- **Every other sentence is a finding, and every finding is cited**: the opening paragraph, each sentence, each list item, each row of a table, and every table cell that holds a figure. A source is cited as you cite it in a reply: `[[cite:id]]` after the sentence it supports, with the id the
+  tool result gave for that source (a web page: its `url`). Cite a claim with the sources that support it; a sentence no source supports does not
   go in the findings.
 - **Never write an address, a link or a source's details.** A web address, a Markdown link and an image are refused. The host knows what
   you read: it turns each citation into the source's number, linked to its real page, and adds the Sources list itself. Do not write a

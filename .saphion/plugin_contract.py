@@ -20,7 +20,7 @@ What a ``SKILL.md`` is judged on (each refusal names the file and the word):
 * its text: a word shaped like a tool name that no tool has (the shape is derived from the contract's own names, as the registry guard
   ``test_a_skill_names_only_tools_the_registry_offers`` always derived it) or that is a near miss of one (``document_raed``) is refused. A
   tool mentioned in backticks or by its snake_case name, followed by ``act`` and a choice, must name a choice that tool declares
-  (``page_change`` with the act ``edit``); a choice is named by backticks or by its snake_case form (a bare one-word choice is prose and is not read);
+  (``document_change`` with the act ``edit``); a choice is named by backticks or by its snake_case form (a bare one-word choice is prose and is not read);
 * its size: the name, description and body ceilings the contract carries, and the package's file count and bytes.
 
 Not judged: whether a skill's prose is good, or uses a tool well (Beacon sweeps and traces), a tool named only in a way no rule above reads (a
@@ -101,7 +101,7 @@ def unknown_tool_mentions(text: str, names: Iterable[str], known_words: Iterable
 
     A word is one when it is snake_case with its first part the family of at least three tool names (``file_``, ``app_``) and its last part
     the end of one, or when it is a near miss of a tool name, or when it is written in backticks with such a first part and no tool, input or
-    choice by that name: a tool renamed or retired (``record_structure`` once ``organisation_authority_read`` replaced it) or an identifier the model no longer
+    choice by that name: a tool renamed or retired (``record_structure`` once ``organisation_authority_read`` replaced it, itself now ``record_read``) or an identifier the model no longer
     sees (``file_id`` once a file is shown by its ``continuation_ref``). A word of ``known_words`` (an input or a choice some tool declares) is never
     one, so ``record_class`` and ``from_questionnaire`` are not taken for a misspelled tool. ``near_miss=False`` judges the shape alone, and ``ticked=False`` leaves out the backticked names (a caller that has no ``known_words`` to give)."""
     names = set(names)
@@ -223,16 +223,24 @@ def _skill_files(files: Mapping[str, bytes]) -> list[str]:
                   or (path.startswith("skills/") and path.endswith("/" + SKILL_FILE) and path.count("/") == 2))
 
 
-def _allowed_tools(where: str, value: str, tools: Mapping[str, Mapping]) -> list[str]:
-    refused = []
+def tool_entries(value: str) -> tuple[list[tuple[str, str | None]], str]:
+    """A skill's ``allowed-tools`` read by its grammar: each entry's tool and what its brackets hold (``tool(act=edit)``; None for a bare ``tool``), in
+    order, and the rest of the value from where it can no longer be read (``""`` when it all can)."""
+    entries: list[tuple[str, str | None]] = []
     position = 0
     while position < len(value):
         entry = _TOOL_ENTRY.match(value, position)
         if not entry or entry.end() == position:
-            refused.append(f"{where}: allowed-tools cannot be read at {value[position:position + 30]!r}.")
-            break
+            return entries, value[position:]
         position = entry.end()
-        name, specifier = entry.group(1), entry.group(2)
+        entries.append((entry.group(1), entry.group(2)))
+    return entries, ""
+
+
+def _allowed_tools(where: str, value: str, tools: Mapping[str, Mapping]) -> list[str]:
+    refused = []
+    entries, unread = tool_entries(value)
+    for name, specifier in entries:
         if name not in tools:
             near = difflib.get_close_matches(name, sorted(tools), n=1, cutoff=0.6)
             refused.append(f"{where}: allowed-tools names {name}, which is not a tool Beacon is offered" + (f" (did you mean {near[0]}?)" if near else "") + ".")
@@ -245,6 +253,8 @@ def _allowed_tools(where: str, value: str, tools: Mapping[str, Mapping]) -> list
                 refused.append(f"{where}: allowed-tools names {name}({part.strip()}), but {name} has no choice called {key.strip()!r}.")
             elif wanted not in choices:
                 refused.append(f"{where}: allowed-tools names {name}({key.strip()}={wanted}), but {key.strip()} is one of {', '.join(choices)}.")
+    if unread:
+        refused.append(f"{where}: allowed-tools cannot be read at {unread[:30]!r}.")
     return refused
 
 
