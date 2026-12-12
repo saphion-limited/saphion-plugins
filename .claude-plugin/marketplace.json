@@ -86,6 +86,16 @@
       "author": {
         "name": "Saphion"
       }
+    },
+    {
+      "name": "your-day",
+      "source": "./your-day",
+      "description": "Ask Beacon to catch you up: what is still waiting on you, checked again, then what is new for you across every account you have connected and your Saphion work.",
+      "version": "1.4.1",
+      "category": "Your work",
+      "author": {
+        "name": "Saphion"
+      }
     }
   ]
 }

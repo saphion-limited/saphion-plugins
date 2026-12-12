@@ -1,0 +1,14 @@
+{
+  "name": "your-day",
+  "displayName": "Your day",
+  "version": "1.4.1",
+  "description": "Ask Beacon to catch you up: what is still waiting on you, checked again, then what is new for you across every account you have connected and your Saphion work.",
+  "author": {
+    "name": "Saphion"
+  },
+  "category": "Your work",
+  "default": "on",
+  "featured": false,
+  "updatedAt": "2026-12-10T04:30:00Z",
+  "firstPublishedAt": "2026-12-09T20:15:00Z"
+}
