@@ -87,6 +87,6 @@ def _opens(saved: bytes, comment_count: int) -> list[str]:
     try:
         document = docx.Document(io.BytesIO(saved))
         found = len(list(document.comments))
-    except Exception as failure:  # noqa: BLE001 - any failure to open IS the finding
+    except Exception as failure:  # any failure to open IS the finding
         return [f"the result does not open in python-docx: {type(failure).__name__}: {failure}"]
     return [] if found == comment_count else [f"python-docx reads {found} comments where {comment_count} are expected"]

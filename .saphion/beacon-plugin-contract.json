@@ -1204,6 +1204,7 @@
         "change.agreed",
         "change.declined",
         "scheduled_task.ran",
+        "scheduled_task.allowance_spent",
         "conversation.reminded",
         "conversation.reminder_failed",
         "chat.turn_finished",
@@ -1248,6 +1249,7 @@
         "team.owners_changed",
         "team.changed",
         "team.member_joined",
+        "invitation.expired",
         "team.handed_over",
         "team.deactivation_pending",
         "reminder.due_soon",
@@ -1295,6 +1297,8 @@
         "mark.followed",
         "mark.unfollowed",
         "billing.plan_receipt",
+        "billing.trial_ended",
+        "billing.trial_ending",
         "reminder.bid_deadline_passed",
         "lead.converted",
         "reminder.close_passed"
@@ -2588,7 +2592,9 @@
         "if": {
          "properties": {
           "kind": {
-           "const": "act"
+           "enum": [
+            "act"
+           ]
           }
          },
          "required": [
@@ -2605,7 +2611,9 @@
         "if": {
          "properties": {
           "kind": {
-           "const": "sequence"
+           "enum": [
+            "sequence"
+           ]
           }
          },
          "required": [
@@ -2622,7 +2630,9 @@
         "if": {
          "properties": {
           "kind": {
-           "const": "terminal"
+           "enum": [
+            "terminal"
+           ]
           }
          },
          "required": [
@@ -2650,7 +2660,9 @@
         "if": {
          "properties": {
           "kind": {
-           "const": "first_match"
+           "enum": [
+            "first_match"
+           ]
           }
          },
          "required": [
@@ -2667,7 +2679,9 @@
         "if": {
          "properties": {
           "kind": {
-           "const": "independent_group"
+           "enum": [
+            "independent_group"
+           ]
           }
          },
          "required": [
@@ -2684,7 +2698,9 @@
         "if": {
          "properties": {
           "kind": {
-           "const": "wait"
+           "enum": [
+            "wait"
+           ]
           }
          },
          "required": [
@@ -2701,7 +2717,9 @@
         "if": {
          "properties": {
           "kind": {
-           "const": "for_each"
+           "enum": [
+            "for_each"
+           ]
           }
          },
          "required": [
@@ -2744,7 +2762,9 @@
         "if": {
          "properties": {
           "kind": {
-           "const": "organisation"
+           "enum": [
+            "organisation"
+           ]
           }
          },
          "required": [
@@ -2763,7 +2783,9 @@
         "if": {
          "properties": {
           "kind": {
-           "const": "project"
+           "enum": [
+            "project"
+           ]
           }
          },
          "required": [
@@ -2792,7 +2814,7 @@
         "type": "string"
        },
        "project_id": {
-        "maxLength": 200,
+        "maxLength": 136,
         "minLength": 1,
         "type": "string"
        }
@@ -2890,7 +2912,9 @@
            "if": {
             "properties": {
              "kind": {
-              "const": "act"
+              "enum": [
+               "act"
+              ]
              }
             },
             "required": [
@@ -2907,7 +2931,9 @@
            "if": {
             "properties": {
              "kind": {
-              "const": "sequence"
+              "enum": [
+               "sequence"
+              ]
              }
             },
             "required": [
@@ -2924,7 +2950,9 @@
            "if": {
             "properties": {
              "kind": {
-              "const": "terminal"
+              "enum": [
+               "terminal"
+              ]
              }
             },
             "required": [
@@ -2952,7 +2980,9 @@
            "if": {
             "properties": {
              "kind": {
-              "const": "first_match"
+              "enum": [
+               "first_match"
+              ]
              }
             },
             "required": [
@@ -2969,7 +2999,9 @@
            "if": {
             "properties": {
              "kind": {
-              "const": "independent_group"
+              "enum": [
+               "independent_group"
+              ]
              }
             },
             "required": [
@@ -2986,7 +3018,9 @@
            "if": {
             "properties": {
              "kind": {
-              "const": "wait"
+              "enum": [
+               "wait"
+              ]
              }
             },
             "required": [
@@ -3003,7 +3037,9 @@
            "if": {
             "properties": {
              "kind": {
-              "const": "for_each"
+              "enum": [
+               "for_each"
+              ]
              }
             },
             "required": [
@@ -3628,7 +3664,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "comparison"
+             "enum": [
+              "comparison"
+             ]
             }
            },
            "required": [
@@ -3646,7 +3684,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "collection_match"
+             "enum": [
+              "collection_match"
+             ]
             }
            },
            "required": [
@@ -3665,7 +3705,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "matching_count"
+             "enum": [
+              "matching_count"
+             ]
             }
            },
            "required": [
@@ -3685,7 +3727,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "changed_from_to"
+             "enum": [
+              "changed_from_to"
+             ]
             }
            },
            "required": [
@@ -3704,7 +3748,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "became_assigned"
+             "enum": [
+              "became_assigned"
+             ]
             }
            },
            "required": [
@@ -3721,7 +3767,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "crossed_above"
+             "enum": [
+              "crossed_above"
+             ]
             }
            },
            "required": [
@@ -3739,7 +3787,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "crossed_below"
+             "enum": [
+              "crossed_below"
+             ]
             }
            },
            "required": [
@@ -3757,7 +3807,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "all"
+             "enum": [
+              "all"
+             ]
             }
            },
            "required": [
@@ -3774,7 +3826,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "any"
+             "enum": [
+              "any"
+             ]
             }
            },
            "required": [
@@ -3791,7 +3845,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "not"
+             "enum": [
+              "not"
+             ]
             }
            },
            "required": [
@@ -3827,7 +3883,7 @@
         "type": "object"
        },
        "connection_id": {
-        "maxLength": 200,
+        "maxLength": 128,
         "minLength": 1,
         "type": "string"
        },
@@ -3853,7 +3909,7 @@
         "type": "string"
        },
        "expected_record_set_id": {
-        "maxLength": 256,
+        "maxLength": 128,
         "minLength": 1,
         "type": "string"
        },
@@ -3998,7 +4054,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "records"
+             "enum": [
+              "records"
+             ]
             }
            },
            "required": [
@@ -4031,7 +4089,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "clock"
+             "enum": [
+              "clock"
+             ]
             }
            },
            "required": [
@@ -4050,7 +4110,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "connection"
+             "enum": [
+              "connection"
+             ]
             }
            },
            "required": [
@@ -4079,7 +4141,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "product"
+             "enum": [
+              "product"
+             ]
             }
            },
            "required": [
@@ -4103,7 +4167,9 @@
           "if": {
            "properties": {
             "kind": {
-             "const": "project"
+             "enum": [
+              "project"
+             ]
             }
            },
            "required": [
@@ -4214,6 +4280,7 @@
   "automation_read": {
    "choices": {
     "act": [
+     "automation_reviews",
      "automation_targets_read",
      "list_watch_choices",
      "preview_automation"
@@ -4354,6 +4421,27 @@
         "rule_id"
        ]
       }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "automation_reviews"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act"
+        ]
+       }
+      }
      }
     ],
     "properties": {
@@ -4361,7 +4449,8 @@
       "enum": [
        "automation_targets_read",
        "list_watch_choices",
-       "preview_automation"
+       "preview_automation",
+       "automation_reviews"
       ],
       "type": "string"
      },
@@ -6055,6 +6144,7 @@
          "description",
          "project_id",
          "boards",
+         "rows",
          "under",
          "start_on",
          "assignees",
@@ -6456,21 +6546,6 @@
          "minLength": 1,
          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@|/+=-]{0,127}$",
          "type": "string"
-        },
-        "rows": {
-         "anyOf": [
-          {
-           "items": {
-            "maxLength": 128,
-            "type": "string"
-           },
-           "maxItems": 5000,
-           "type": "array"
-          },
-          {
-           "type": "null"
-          }
-         ]
         }
        },
        "required": [
@@ -6606,6 +6681,31 @@
         "type": "string"
        }
       ]
+     },
+     "rows": {
+      "items": {
+       "additionalProperties": false,
+       "properties": {
+        "board_id": {
+         "maxLength": 134,
+         "minLength": 1,
+         "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@|/+=-]{0,127}$",
+         "type": "string"
+        },
+        "row_id": {
+         "maxLength": 128,
+         "minLength": 1,
+         "type": "string"
+        }
+       },
+       "required": [
+        "board_id",
+        "row_id"
+       ],
+       "type": "object"
+      },
+      "maxItems": 5000,
+      "type": "array"
      },
      "section_id": {
       "anyOf": [
@@ -9324,7 +9424,6 @@
         },
         "connection_id": {
          "maxLength": 128,
-         "minLength": 1,
          "type": "string"
         },
         "provider": {
@@ -9350,8 +9449,7 @@
         ]
        },
        "required": [
-        "provider",
-        "connection_id"
+        "provider"
        ]
       }
      },
@@ -24251,10 +24349,7 @@
          "after",
          "record_classes"
         ]
-       },
-       "required": [
-        "record_classes"
-       ]
+       }
       }
      }
     ],
@@ -24301,13 +24396,13 @@
       "type": "string"
      },
      "record_classes": {
+      "default": [],
       "items": {
        "maxLength": 128,
        "minLength": 1,
        "type": "string"
       },
       "maxItems": 20,
-      "minItems": 1,
       "type": "array"
      }
     },
@@ -24519,6 +24614,7 @@
      "logo"
     ],
     "name": [
+     "automation_weekly_review",
      "chat_recall",
      "company_details",
      "conversation_retention",
@@ -24540,6 +24636,7 @@
      "tenders"
     ],
     "setting": [
+     "automation_weekly_review",
      "chat_recall",
      "company_details",
      "conversation_retention",
@@ -26549,6 +26646,7 @@
        "second_step",
        "memory_policy",
        "chat_recall",
+       "automation_weekly_review",
        "default_tabs_project",
        "default_tabs_space"
       ],
@@ -26630,7 +26728,8 @@
        "company_details",
        "second_step",
        "memory_policy",
-       "chat_recall"
+       "chat_recall",
+       "automation_weekly_review"
       ],
       "type": "string"
      },
@@ -26851,12 +26950,13 @@
         "second_step",
         "memory_policy",
         "chat_recall",
+        "automation_weekly_review",
         "default_tabs_project",
         "default_tabs_space"
        ],
        "type": "string"
       },
-      "maxItems": 10,
+      "maxItems": 11,
       "minItems": 1,
       "type": "array"
      },
@@ -38562,6 +38662,12 @@
      "asc",
      "desc"
     ],
+    "section": [
+     "coming_up",
+     "ended",
+     "needs_you",
+     "paused"
+    ],
     "sort": [
      "activity",
      "created",
@@ -38625,6 +38731,15 @@
       "maxLength": 40,
       "type": "string"
      },
+     "section": {
+      "enum": [
+       "needs_you",
+       "coming_up",
+       "paused",
+       "ended"
+      ],
+      "type": "string"
+     },
      "sort": {
       "default": "list",
       "enum": [
@@ -38656,9 +38771,9 @@
      },
      "target_kind": {
       "enum": [
-       "document",
-       "dashboard",
        "app",
+       "dashboard",
+       "document",
        "file"
       ],
       "type": "string"
