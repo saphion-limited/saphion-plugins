@@ -2057,7 +2057,7 @@
       "maxLength": 120,
       "type": "string"
      },
-     "record_class": {
+     "resource_class": {
       "default": "",
       "maxLength": 128,
       "type": "string"
@@ -4280,7 +4280,6 @@
   "automation_read": {
    "choices": {
     "act": [
-     "automation_reviews",
      "automation_targets_read",
      "list_watch_choices",
      "preview_automation"
@@ -4421,27 +4420,6 @@
         "rule_id"
        ]
       }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "automation_reviews"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act"
-        ]
-       }
-      }
      }
     ],
     "properties": {
@@ -4449,8 +4427,7 @@
       "enum": [
        "automation_targets_read",
        "list_watch_choices",
-       "preview_automation",
-       "automation_reviews"
+       "preview_automation"
       ],
       "type": "string"
      },
@@ -4782,7 +4759,8 @@
    "choices": {
     "order": [
      "created",
-     "name"
+     "name",
+     "trigger"
     ]
    },
    "doors": [
@@ -4796,7 +4774,8 @@
       "default": "name",
       "enum": [
        "name",
-       "created"
+       "created",
+       "trigger"
       ],
       "type": "string"
      },
@@ -5919,7 +5898,7 @@
          "minLength": 1,
          "type": "string"
         },
-        "record_class": {
+        "resource_class": {
          "maxLength": 128,
          "minLength": 1,
          "type": "string"
@@ -5935,7 +5914,7 @@
          "act",
          "description",
          "name",
-         "record_class",
+         "resource_class",
          "table_title",
          "owner_kind",
          "project_id",
@@ -6176,7 +6155,7 @@
          "minLength": 1,
          "type": "string"
         },
-        "record_class": {
+        "resource_class": {
          "maxLength": 128,
          "type": "string"
         },
@@ -6194,7 +6173,7 @@
          "act",
          "description",
          "name",
-         "record_class",
+         "resource_class",
          "table_title",
          "template_id"
         ]
@@ -6654,19 +6633,6 @@
        }
       ]
      },
-     "record_class": {
-      "anyOf": [
-       {
-        "maxLength": 128,
-        "minLength": 1,
-        "type": "string"
-       },
-       {
-        "maxLength": 128,
-        "type": "string"
-       }
-      ]
-     },
      "record_id": {
       "anyOf": [
        {
@@ -6678,6 +6644,19 @@
         "maxLength": 128,
         "minLength": 1,
         "pattern": "^(?:[A-Za-z0-9_.:-]+)$",
+        "type": "string"
+       }
+      ]
+     },
+     "resource_class": {
+      "anyOf": [
+       {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "maxLength": 128,
         "type": "string"
        }
       ]
@@ -6822,6 +6801,10 @@
     "clock": [
      "now",
      "today"
+    ],
+    "counts": [
+     "alone",
+     "apart"
     ],
     "kind": [
      "all",
@@ -7365,7 +7348,8 @@
          "snapshot",
          "class_digest",
          "select",
-         "group"
+         "group",
+         "counts"
         ]
        },
        "required": [
@@ -7704,6 +7688,13 @@
      "class_digest": {
       "default": "",
       "maxLength": 64,
+      "type": "string"
+     },
+     "counts": {
+      "enum": [
+       "apart",
+       "alone"
+      ],
       "type": "string"
      },
      "group": {
@@ -8368,10 +8359,13 @@
     ],
     "colour": [
      "",
+     "#00b8db",
      "#00bba7",
      "#00bc7d",
      "#2b7fff",
      "#615fff",
+     "#7ccf00",
+     "#973c00",
      "#a1a1a1",
      "#ad46ff",
      "#f6339a",
@@ -8379,9 +8373,12 @@
      "#ff6900",
      "#ffb900",
      "blue",
+     "brown",
+     "cyan",
      "green",
      "grey",
      "indigo",
+     "lime",
      "orange",
      "pink",
      "purple",
@@ -8555,6 +8552,9 @@
           "orange",
           "red",
           "pink",
+          "brown",
+          "lime",
+          "cyan",
           "grey",
           "#2b7fff",
           "#615fff",
@@ -8565,6 +8565,9 @@
           "#ff6900",
           "#fb2c36",
           "#f6339a",
+          "#973c00",
+          "#7ccf00",
+          "#00b8db",
           "#a1a1a1"
          ],
          "type": "string"
@@ -11031,10 +11034,13 @@
     ],
     "colour": [
      "",
+     "#00b8db",
      "#00bba7",
      "#00bc7d",
      "#2b7fff",
      "#615fff",
+     "#7ccf00",
+     "#973c00",
      "#a1a1a1",
      "#ad46ff",
      "#f6339a",
@@ -11042,9 +11048,12 @@
      "#ff6900",
      "#ffb900",
      "blue",
+     "brown",
+     "cyan",
      "green",
      "grey",
      "indigo",
+     "lime",
      "orange",
      "pink",
      "purple",
@@ -11816,6 +11825,9 @@
              "orange",
              "red",
              "pink",
+             "brown",
+             "lime",
+             "cyan",
              "grey"
             ],
             "type": "string"
@@ -11841,6 +11853,9 @@
              "orange",
              "red",
              "pink",
+             "brown",
+             "lime",
+             "cyan",
              "grey"
             ],
             "type": "string"
@@ -11863,6 +11878,9 @@
              "orange",
              "red",
              "pink",
+             "brown",
+             "lime",
+             "cyan",
              "grey"
             ],
             "type": "string"
@@ -12794,6 +12812,9 @@
        "orange",
        "red",
        "pink",
+       "brown",
+       "lime",
+       "cyan",
        "grey"
       ],
       "type": "string"
@@ -14880,6 +14901,9 @@
        "orange",
        "red",
        "pink",
+       "brown",
+       "lime",
+       "cyan",
        "grey",
        "#2b7fff",
        "#615fff",
@@ -14890,6 +14914,9 @@
        "#ff6900",
        "#fb2c36",
        "#f6339a",
+       "#973c00",
+       "#7ccf00",
+       "#00b8db",
        "#a1a1a1"
       ],
       "type": "string"
@@ -16240,10 +16267,13 @@
     ],
     "colour": [
      "",
+     "#00b8db",
      "#00bba7",
      "#00bc7d",
      "#2b7fff",
      "#615fff",
+     "#7ccf00",
+     "#973c00",
      "#a1a1a1",
      "#ad46ff",
      "#f6339a",
@@ -16251,9 +16281,12 @@
      "#ff6900",
      "#ffb900",
      "blue",
+     "brown",
+     "cyan",
      "green",
      "grey",
      "indigo",
+     "lime",
      "orange",
      "pink",
      "purple",
@@ -16742,6 +16775,9 @@
        "orange",
        "red",
        "pink",
+       "brown",
+       "lime",
+       "cyan",
        "grey",
        "#2b7fff",
        "#615fff",
@@ -16752,6 +16788,9 @@
        "#ff6900",
        "#fb2c36",
        "#f6339a",
+       "#973c00",
+       "#7ccf00",
+       "#00b8db",
        "#a1a1a1"
       ],
       "type": "string"
@@ -19063,7 +19102,7 @@
       "maxLength": 500,
       "type": "string"
      },
-     "record_class": {
+     "resource_class": {
       "maxLength": 128,
       "type": "string"
      },
@@ -19217,7 +19256,7 @@
       "maxLength": 500,
       "type": "string"
      },
-     "record_class": {
+     "resource_class": {
       "default": "",
       "maxLength": 128,
       "type": "string"
@@ -23076,6 +23115,14 @@
      "Times New Roman",
      "Verdana"
     ],
+    "home_background": [
+     "alpine",
+     "blossom",
+     "first_snow",
+     "headland",
+     "highlands",
+     "moonrise"
+    ],
     "item_kind": [
      "Board",
      "dashboard",
@@ -23984,6 +24031,25 @@
         "maxItems": 32,
         "type": "array"
        },
+       "home_background": {
+        "enum": [
+         "alpine",
+         "highlands",
+         "blossom",
+         "headland",
+         "first_snow",
+         "moonrise"
+        ],
+        "type": "string"
+       },
+       "home_hints_dismissed": {
+        "items": {
+         "const": "favourites",
+         "type": "string"
+        },
+        "maxItems": 1,
+        "type": "array"
+       },
        "measurement_units": {
         "enum": [
          "metric",
@@ -24579,10 +24645,13 @@
     ],
     "colour": [
      "",
+     "#00b8db",
      "#00bba7",
      "#00bc7d",
      "#2b7fff",
      "#615fff",
+     "#7ccf00",
+     "#973c00",
      "#a1a1a1",
      "#ad46ff",
      "#f6339a",
@@ -24590,9 +24659,12 @@
      "#ff6900",
      "#ffb900",
      "blue",
+     "brown",
+     "cyan",
      "green",
      "grey",
      "indigo",
+     "lime",
      "orange",
      "pink",
      "purple",
@@ -24614,7 +24686,6 @@
      "logo"
     ],
     "name": [
-     "automation_weekly_review",
      "chat_recall",
      "company_details",
      "conversation_retention",
@@ -24636,7 +24707,6 @@
      "tenders"
     ],
     "setting": [
-     "automation_weekly_review",
      "chat_recall",
      "company_details",
      "conversation_retention",
@@ -26260,12 +26330,12 @@
         "enum": [
          "act",
          "description",
-         "record_class",
+         "resource_class",
          "identity"
         ]
        },
        "required": [
-        "record_class",
+        "resource_class",
         "identity"
        ]
       }
@@ -26288,12 +26358,12 @@
         "enum": [
          "act",
          "description",
-         "record_class",
+         "resource_class",
          "reference"
         ]
        },
        "required": [
-        "record_class",
+        "resource_class",
         "reference"
        ]
       }
@@ -26316,14 +26386,14 @@
         "enum": [
          "act",
          "description",
-         "record_class",
+         "resource_class",
          "start",
          "finish",
          "baseline"
         ]
        },
        "required": [
-        "record_class",
+        "resource_class",
         "start",
         "finish"
        ]
@@ -26535,6 +26605,9 @@
          "orange",
          "red",
          "pink",
+         "brown",
+         "lime",
+         "cyan",
          "grey",
          "#2b7fff",
          "#615fff",
@@ -26545,6 +26618,9 @@
          "#ff6900",
          "#fb2c36",
          "#f6339a",
+         "#973c00",
+         "#7ccf00",
+         "#00b8db",
          "#a1a1a1"
         ],
         "type": "string"
@@ -26646,7 +26722,6 @@
        "second_step",
        "memory_policy",
        "chat_recall",
-       "automation_weekly_review",
        "default_tabs_project",
        "default_tabs_space"
       ],
@@ -26685,11 +26760,6 @@
        }
       ]
      },
-     "record_class": {
-      "maxLength": 128,
-      "minLength": 1,
-      "type": "string"
-     },
      "reference": {
       "additionalProperties": false,
       "properties": {
@@ -26719,6 +26789,11 @@
       "maxItems": 80,
       "type": "array"
      },
+     "resource_class": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+     },
      "setting": {
       "enum": [
        "conversation_retention",
@@ -26728,8 +26803,7 @@
        "company_details",
        "second_step",
        "memory_policy",
-       "chat_recall",
-       "automation_weekly_review"
+       "chat_recall"
       ],
       "type": "string"
      },
@@ -26950,13 +27024,12 @@
         "second_step",
         "memory_policy",
         "chat_recall",
-        "automation_weekly_review",
         "default_tabs_project",
         "default_tabs_space"
        ],
        "type": "string"
       },
-      "maxItems": 11,
+      "maxItems": 10,
       "minItems": 1,
       "type": "array"
      },
@@ -27264,8 +27337,7 @@
       "then": {
        "propertyNames": {
         "enum": [
-         "act",
-         "since_held"
+         "act"
         ]
        }
       }
@@ -28897,10 +28969,13 @@
     ],
     "colour": [
      "",
+     "#00b8db",
      "#00bba7",
      "#00bc7d",
      "#2b7fff",
      "#615fff",
+     "#7ccf00",
+     "#973c00",
      "#a1a1a1",
      "#ad46ff",
      "#f6339a",
@@ -28908,9 +28983,12 @@
      "#ff6900",
      "#ffb900",
      "blue",
+     "brown",
+     "cyan",
      "green",
      "grey",
      "indigo",
+     "lime",
      "orange",
      "pink",
      "purple",
@@ -29345,6 +29423,9 @@
          "orange",
          "red",
          "pink",
+         "brown",
+         "lime",
+         "cyan",
          "grey",
          "#2b7fff",
          "#615fff",
@@ -29355,6 +29436,9 @@
          "#ff6900",
          "#fb2c36",
          "#f6339a",
+         "#973c00",
+         "#7ccf00",
+         "#00b8db",
          "#a1a1a1"
         ],
         "type": "string"
@@ -29508,6 +29592,9 @@
          "orange",
          "red",
          "pink",
+         "brown",
+         "lime",
+         "cyan",
          "grey",
          "#2b7fff",
          "#615fff",
@@ -29518,6 +29605,9 @@
          "#ff6900",
          "#fb2c36",
          "#f6339a",
+         "#973c00",
+         "#7ccf00",
+         "#00b8db",
          "#a1a1a1"
         ],
         "type": "string"
@@ -34833,17 +34923,24 @@
        ]
       },
       "then": {
+       "properties": {
+        "resource_class": {
+         "maxLength": 139,
+         "minLength": 1,
+         "type": "string"
+        }
+       },
        "propertyNames": {
         "enum": [
          "act",
-         "record_class",
+         "resource_class",
          "parts",
          "describe",
          "view_kinds"
         ]
        },
        "required": [
-        "record_class"
+        "resource_class"
        ]
       }
      },
@@ -34911,6 +35008,13 @@
        ]
       },
       "then": {
+       "properties": {
+        "resource_class": {
+         "maxLength": 128,
+         "minLength": 1,
+         "type": "string"
+        }
+       },
        "propertyNames": {
         "enum": [
          "act",
@@ -34994,6 +35098,13 @@
        ]
       },
       "then": {
+       "properties": {
+        "resource_class": {
+         "maxLength": 128,
+         "minLength": 1,
+         "type": "string"
+        }
+       },
        "propertyNames": {
         "enum": [
          "act",
@@ -35219,6 +35330,13 @@
        ]
       },
       "then": {
+       "properties": {
+        "resource_class": {
+         "maxLength": 128,
+         "minLength": 1,
+         "type": "string"
+        }
+       },
        "propertyNames": {
         "enum": [
          "act",
@@ -35416,11 +35534,6 @@
       "maxLength": 160,
       "type": "string"
      },
-     "record_class": {
-      "maxLength": 139,
-      "minLength": 1,
-      "type": "string"
-     },
      "record_id": {
       "maxLength": 128,
       "minLength": 1,
@@ -35436,9 +35549,18 @@
       "type": "array"
      },
      "resource_class": {
-      "maxLength": 128,
-      "minLength": 1,
-      "type": "string"
+      "anyOf": [
+       {
+        "maxLength": 139,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "maxLength": 128,
+        "minLength": 1,
+        "type": "string"
+       }
+      ]
      },
      "search": {
       "default": "",
@@ -35528,7 +35650,7 @@
       "maxLength": 160,
       "type": "string"
      },
-     "record_class": {
+     "resource_class": {
       "maxLength": 128,
       "type": "string"
      }
@@ -36349,16 +36471,16 @@
       "maxLength": 500,
       "type": "string"
      },
-     "record_class": {
-      "maxLength": 128,
-      "type": "string"
-     },
      "record_set_ids": {
       "additionalProperties": {
        "type": "string"
       },
       "maxProperties": 20,
       "type": "object"
+     },
+     "resource_class": {
+      "maxLength": 128,
+      "type": "string"
      },
      "sort": {
       "additionalProperties": false,
@@ -38926,7 +39048,7 @@
        "propertyNames": {
         "enum": [
          "act",
-         "record_class",
+         "resource_class",
          "without",
          "inside"
         ]
@@ -38994,7 +39116,7 @@
        }
       ]
      },
-     "record_class": {
+     "resource_class": {
       "default": "",
       "maxLength": 128,
       "type": "string"
@@ -40895,10 +41017,13 @@
     ],
     "colour": [
      "",
+     "#00b8db",
      "#00bba7",
      "#00bc7d",
      "#2b7fff",
      "#615fff",
+     "#7ccf00",
+     "#973c00",
      "#a1a1a1",
      "#ad46ff",
      "#f6339a",
@@ -40906,9 +41031,12 @@
      "#ff6900",
      "#ffb900",
      "blue",
+     "brown",
+     "cyan",
      "green",
      "grey",
      "indigo",
+     "lime",
      "orange",
      "pink",
      "purple",
@@ -41075,6 +41203,9 @@
        "orange",
        "red",
        "pink",
+       "brown",
+       "lime",
+       "cyan",
        "grey",
        "#2b7fff",
        "#615fff",
@@ -41085,6 +41216,9 @@
        "#ff6900",
        "#fb2c36",
        "#f6339a",
+       "#973c00",
+       "#7ccf00",
+       "#00b8db",
        "#a1a1a1"
       ],
       "type": "string"
@@ -42197,6 +42331,9 @@
        "orange",
        "red",
        "pink",
+       "brown",
+       "lime",
+       "cyan",
        "grey"
       ],
       "type": "string"

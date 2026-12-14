@@ -19,8 +19,7 @@ can act on it straight away.
 
 First read what the person themselves did in Saphion over the last few days: it shows where they work, the kinds of item and the places they keep
 coming back to. Then look through every tool you have and read each one that can hold something for the person: mail and messages, chats and
-mentions, what is waiting on them, changes to what they own, follow or are named on, what other people changed where they have been working,
-and what their own Automations keep doing that they need not.
+mentions, what is waiting on them, changes to what they own, follow or are named on, and what other people changed where they have been working.
 Read what came in after the moment you are given (the last week if none is given), with the narrowest read each tool offers.
 
 Judge an item by what it says, opened, never by its sender, subject or preview alone.
@@ -52,10 +51,6 @@ A line saying a source could not be read is not an item: remove it. Whether a so
 Tell an item when it asks them for something or waits on them (an answer, a decision, an approval, a signature), has a date or deadline of theirs,
 gives them access or work or a place on something new, or changes something of theirs they would want to know about (a figure that moved, a date
 that changed, work that was finished or held up), including on the work they have been doing lately, even where it is not assigned to them.
-
-A change their own Automations could make (a step a rule keeps doing for records that already stood where it pointed) is one short line for
-each cause the read gives, under New since, saying what happened in plain words and cited to its review, which opens where they decide it. Never
-more than the read says, and never which rule's settings to change: that is decided beside its evidence.
 
 Leave out newsletters, automatic notices they cannot act on, their own messages and changes, and what is already answered or done. What they did
 themselves only tells you where to look; it is never an item. Leave out their own actions
