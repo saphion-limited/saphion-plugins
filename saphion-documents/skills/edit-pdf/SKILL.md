@@ -24,7 +24,8 @@ refusal names what is wrong, so correct the request and run it again. A file cha
 Run `scripts/inspect_pdf.py` with `args: ["{input_1}", ...]`: one or several PDFs. It prints each file's page count, size and any page that is
 already turned, and for a form each field as `name [type, page]` with what it accepts and the value it holds now. It writes no file. The run
 shows you the last 2,000 characters of what the script printed; a form with many fields says where the list stopped: run it again with
-`--from N` as the last two `args` to list the rest. Then `read` the PDF itself with `at` `1-6` and say what you see: a field's label is on the page, not in its name.
+`--from N` as the last two `args` to list the rest. Look at the field labels on the actual pages. Use `read` on the saved `.pdf` with `pages` `1-6`.
+For a chat attachment, use `read` with `view` `picture` and `pages` set to one page number at a time. Say what you see.
 
 ## 2. Fill a form
 
@@ -72,8 +73,8 @@ so a page already turned 90 and given 90 is at 180. The pages' content is not ch
 
 ## 6. Look at every output (mandatory)
 
-The script's read-back proves the file holds the right values and pages; the render proves it looks right. `read` each delivered file by its
-`file_id` with `at` `1-6` (then `7-12`), say what is on each page and judge it:
+Check the appearance as well as the values the script checked. Use `read` on each delivered `.pdf` with `pages` `1-6`,
+then `7-12` and so on, using its `file_id` as `item_id`. Say what you see on each page and judge it.
 
 - a filled form: every value sits in its box, readable, not cut off or on the wrong line, and a ticked box looks ticked;
 - a merge: the pages come in the order you meant and none is missing or upside down;

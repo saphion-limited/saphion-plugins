@@ -1818,7 +1818,15 @@
    "choices": {
     "act": [
      "read_app_storage_item",
-     "read_app_storage_keys"
+     "read_app_storage_keys",
+     "try_saved_app"
+    ],
+    "action": [
+     "click",
+     "expect",
+     "scroll",
+     "select",
+     "type"
     ]
    },
    "doors": [
@@ -1843,6 +1851,13 @@
        ]
       },
       "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "app",
+         "key"
+        ]
+       },
        "required": [
         "key"
        ]
@@ -1869,13 +1884,40 @@
         ]
        }
       }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "try_saved_app"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "app",
+         "steps"
+        ]
+       },
+       "required": [
+        "steps"
+       ]
+      }
      }
     ],
     "properties": {
      "act": {
       "enum": [
        "read_app_storage_item",
-       "read_app_storage_keys"
+       "read_app_storage_keys",
+       "try_saved_app"
       ],
       "type": "string"
      },
@@ -1888,6 +1930,41 @@
       "maxLength": 200,
       "minLength": 1,
       "type": "string"
+     },
+     "steps": {
+      "items": {
+       "additionalProperties": false,
+       "properties": {
+        "action": {
+         "enum": [
+          "click",
+          "type",
+          "select",
+          "scroll",
+          "expect"
+         ],
+         "type": "string"
+        },
+        "target": {
+         "maxLength": 200,
+         "minLength": 1,
+         "type": "string"
+        },
+        "value": {
+         "default": "",
+         "maxLength": 500,
+         "type": "string"
+        }
+       },
+       "required": [
+        "action",
+        "target"
+       ],
+       "type": "object"
+      },
+      "maxItems": 12,
+      "minItems": 1,
+      "type": "array"
      }
     },
     "required": [
@@ -1946,6 +2023,75 @@
       "default": "",
       "maxLength": 400,
       "type": "string"
+     }
+    },
+    "required": [
+     "app"
+    ],
+    "type": "object"
+   }
+  },
+  "app_read.see_app": {
+   "choices": {},
+   "doors": [
+    "routed"
+   ],
+   "family": "group_app_read",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "app": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+     },
+     "look": {
+      "additionalProperties": false,
+      "properties": {
+       "box": {
+        "default": [
+         0.0,
+         0.0,
+         1.0,
+         1.0
+        ],
+        "maxItems": 4,
+        "minItems": 4,
+        "prefixItems": [
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "page": {
+        "default": 1,
+        "maximum": 999999999999,
+        "minimum": 1,
+        "type": "integer"
+       }
+      },
+      "type": [
+       "object",
+       "null"
+      ]
      }
     },
     "required": [
@@ -7791,6 +7937,75 @@
     "type": "object"
    }
   },
+  "board_read.see_board": {
+   "choices": {},
+   "doors": [
+    "routed"
+   ],
+   "family": "group_board_read",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "board_id": {
+      "maxLength": 134,
+      "minLength": 1,
+      "type": "string"
+     },
+     "look": {
+      "additionalProperties": false,
+      "properties": {
+       "box": {
+        "default": [
+         0.0,
+         0.0,
+         1.0,
+         1.0
+        ],
+        "maxItems": 4,
+        "minItems": 4,
+        "prefixItems": [
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "page": {
+        "default": 1,
+        "maximum": 999999999999,
+        "minimum": 1,
+        "type": "integer"
+       }
+      },
+      "type": [
+       "object",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "board_id"
+    ],
+    "type": "object"
+   }
+  },
   "build_files": {
    "choices": {
     "language": [
@@ -8341,6 +8556,75 @@
       "default": "",
       "maxLength": 40,
       "type": "string"
+     }
+    },
+    "required": [
+     "attachment"
+    ],
+    "type": "object"
+   }
+  },
+  "chat_read.see_attachment": {
+   "choices": {},
+   "doors": [
+    "routed"
+   ],
+   "family": "group_chat_read",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "attachment": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+     },
+     "look": {
+      "additionalProperties": false,
+      "properties": {
+       "box": {
+        "default": [
+         0.0,
+         0.0,
+         1.0,
+         1.0
+        ],
+        "maxItems": 4,
+        "minItems": 4,
+        "prefixItems": [
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "page": {
+        "default": 1,
+        "maximum": 999999999999,
+        "minimum": 1,
+        "type": "integer"
+       }
+      },
+      "type": [
+       "object",
+       "null"
+      ]
      }
     },
     "required": [
@@ -10965,6 +11249,75 @@
     },
     "required": [
      "source_id"
+    ],
+    "type": "object"
+   }
+  },
+  "dashboard_read.see_dashboard": {
+   "choices": {},
+   "doors": [
+    "routed"
+   ],
+   "family": "group_dashboard_read",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "dashboard_id": {
+      "maxLength": 138,
+      "minLength": 1,
+      "type": "string"
+     },
+     "look": {
+      "additionalProperties": false,
+      "properties": {
+       "box": {
+        "default": [
+         0.0,
+         0.0,
+         1.0,
+         1.0
+        ],
+        "maxItems": 4,
+        "minItems": 4,
+        "prefixItems": [
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "page": {
+        "default": 1,
+        "maximum": 999999999999,
+        "minimum": 1,
+        "type": "integer"
+       }
+      },
+      "type": [
+       "object",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "dashboard_id"
     ],
     "type": "object"
    }
@@ -15877,6 +16230,75 @@
     "type": "object"
    }
   },
+  "document_read.see_document": {
+   "choices": {},
+   "doors": [
+    "routed"
+   ],
+   "family": "group_document_read",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "look": {
+      "additionalProperties": false,
+      "properties": {
+       "box": {
+        "default": [
+         0.0,
+         0.0,
+         1.0,
+         1.0
+        ],
+        "maxItems": 4,
+        "minItems": 4,
+        "prefixItems": [
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "page": {
+        "default": 1,
+        "maximum": 999999999999,
+        "minimum": 1,
+        "type": "integer"
+       }
+      },
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "page_id": {
+      "maxLength": 133,
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "page_id"
+    ],
+    "type": "object"
+   }
+  },
   "execute_code": {
    "choices": {},
    "doors": [
@@ -18437,6 +18859,144 @@
       "default": "",
       "maxLength": 40,
       "type": "string"
+     }
+    },
+    "required": [
+     "handle"
+    ],
+    "type": "object"
+   }
+  },
+  "file_read.see_file": {
+   "choices": {},
+   "doors": [
+    "routed"
+   ],
+   "family": "group_file_read",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "file_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+     },
+     "look": {
+      "additionalProperties": false,
+      "properties": {
+       "box": {
+        "default": [
+         0.0,
+         0.0,
+         1.0,
+         1.0
+        ],
+        "maxItems": 4,
+        "minItems": 4,
+        "prefixItems": [
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "page": {
+        "default": 1,
+        "maximum": 999999999999,
+        "minimum": 1,
+        "type": "integer"
+       }
+      },
+      "type": [
+       "object",
+       "null"
+      ]
+     }
+    },
+    "required": [
+     "file_id"
+    ],
+    "type": "object"
+   }
+  },
+  "file_read.see_project_file": {
+   "choices": {},
+   "doors": [
+    "routed"
+   ],
+   "family": "group_file_read",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "handle": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+     },
+     "look": {
+      "additionalProperties": false,
+      "properties": {
+       "box": {
+        "default": [
+         0.0,
+         0.0,
+         1.0,
+         1.0
+        ],
+        "maxItems": 4,
+        "minItems": 4,
+        "prefixItems": [
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         },
+         {
+          "maximum": 1,
+          "minimum": 0,
+          "type": "number"
+         }
+        ],
+        "type": "array"
+       },
+       "page": {
+        "default": 1,
+        "maximum": 999999999999,
+        "minimum": 1,
+        "type": "integer"
+       }
+      },
+      "type": [
+       "object",
+       "null"
+      ]
      }
     },
     "required": [
@@ -33163,6 +33723,7 @@
      "history",
      "missing",
      "pending",
+     "picture",
      "refused",
      "retired",
      "search",
@@ -33186,25 +33747,6 @@
        "properties": {
         "view": {
          "enum": [
-          "search"
-         ]
-        }
-       },
-       "required": [
-        "view"
-       ]
-      },
-      "then": {
-       "required": [
-        "text"
-       ]
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "view": {
-         "enum": [
           "block"
          ]
         }
@@ -33218,6 +33760,25 @@
         "at"
        ]
       }
+     },
+     {
+      "if": {
+       "properties": {
+        "view": {
+         "enum": [
+          "search"
+         ]
+        }
+       },
+       "required": [
+        "view"
+       ]
+      },
+      "then": {
+       "required": [
+        "text"
+       ]
+      }
      }
     ],
     "properties": {
@@ -33225,6 +33786,11 @@
       "maxLength": 160,
       "minLength": 1,
       "saphion.issued_references": true,
+      "type": "string"
+     },
+     "earlier_item_id": {
+      "maxLength": 139,
+      "minLength": 1,
       "type": "string"
      },
      "item_id": {
@@ -33279,6 +33845,7 @@
      },
      "view": {
       "enum": [
+       "picture",
        "counts",
        "data",
        "versions",
@@ -42050,11 +42617,12 @@
        "propertyNames": {
         "enum": [
          "act",
-         "project_id",
+         "record_id",
          "activity_ids"
         ]
        },
        "required": [
+        "record_id",
         "activity_ids"
        ]
       }
@@ -42109,8 +42677,8 @@
       "maxLength": 2048,
       "type": "string"
      },
-     "project_id": {
-      "maxLength": 136,
+     "record_id": {
+      "maxLength": 128,
       "minLength": 1,
       "type": "string"
      },

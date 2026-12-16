@@ -27,9 +27,9 @@ here: it is built new, by a program that makes it.
    its first text, anything it found wrong) and each layout with its placeholders as
    `number:kind widthxheight` in inches. It writes no file. The run shows the last 2,000 characters: for a
    long deck run it again with `slides` or `layouts` as a second argument to list only that part.
-2. Look at the template itself: `read` the deck's reference with `at` `1-6` (then `7-12`) and say what
-   you see: the look, how titles and bullets sit, what the slides of each layout carry. A layout you
-   will add is best understood from a slide that already uses it.
+2. Look at the template. Use `read` on a saved `.pptx` with `pages` `1-6`, then `7-12` and so on.
+   For a chat attachment, use `read` with `view` `picture` and `pages` set to one slide number at a time.
+   Describe how titles and bullets sit and what each layout carries. Look at an existing example of any layout you plan to add.
 3. Choose, for every slide you will add, the layout whose placeholders fit its content: title and
    body, two columns, a section divider, title only. Use the placeholder sizes from the printed list to
    judge capacity: a line of 20 pt text is about 0.33 in high, and a bullet that wraps takes two.
@@ -78,9 +78,8 @@ JSON text:
 
 ## 4. Look at every slide (mandatory)
 
-The script's measurement is an estimate; the render is the proof. `read` the delivered deck by its
-`file_id` with `at` `1-6`, then `7-12` and on, until every slide has been shown, and say what is
-on each one before judging it:
+The script estimates how each slide fits. Check the result with `read` on the delivered `.pptx` with `pages` `1-6`,
+then `7-12` and so on, using its `file_id` as `item_id`. Inspect every slide and say what you see before judging it.
 
 - text running past its box, the bottom or the right edge; a title wrapping into the body;
 - an empty or half-filled placeholder, sample wording, a stray font or colour;

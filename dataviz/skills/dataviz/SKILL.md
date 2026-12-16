@@ -5,17 +5,17 @@ user-invocable: false
 metadata:
   outcome: "A dashboard made as an app because the person asked for an app or its data is not Saphion's: figures worked out in code, checked, drawn honestly, kept live or written as the app's own data."
   not-outcomes: |-
-    A dashboard, scorecard, KPI page or chart over Saphion's own data (Projects, Actions, records, Boards): a Saphion Dashboard made with `dashboard_change`, or a widget in the Document the person is in made with `document_change`'s `card`. Not an app.
-    Open, change or arrange a Dashboard the person already has: `dashboard_change`.
+    A dashboard, scorecard, KPI page or chart over Saphion's own data (Projects, Actions, records, Boards): a Saphion Dashboard or a widget in the open Document.
+    Open, change or arrange a Dashboard the person already has.
     A single figure, table or chart for the reply: say it, or use a chart or table widget.
     A designed app, page or calculator with no Organisation data.
     A Word, PDF, PowerPoint or Excel file.
 ---
 # Build a dashboard as an app
 
-A dashboard, scorecard, KPI page or chart over Saphion's own data is a Saphion Dashboard: make or change it with `dashboard_change`
-(its format is in the tool; `find` the person's data sources, then `read` one, for what they may read, and `guide dashboard.charts` or another `dashboard.` topic only when you need it), or, when the person is in a Document, add a widget to that Document with
-`document_change`'s `card`. Beacon reads one with `read`. This procedure is only for a dashboard made as an app: the person explicitly
+A dashboard, scorecard, KPI page or chart over Saphion's own data is a Saphion Dashboard: make or change it with dashboard_change.
+Use `find` and `read` for the person's data sources. Read `guide dashboard.language` for queries or `guide dashboard.charts` for charts.
+In an open Document, add a widget with `document_change` with act `edit_document` and `card`. Beacon reads one with `read`. This procedure is only for a dashboard made as an app: the person explicitly
 asked for an app, or the data is not Saphion's (figures or a file they gave you). If neither is so, stop here and make the Dashboard.
 Say it in one plain line the first time ("I'll build it as an app"), and never call the app a Dashboard. The app tool's description carries the sandbox and the live-data contract; the app design rules carry the page
 (tokens, states, controls); this procedure carries the data and the chart craft. Its files are read on demand: `read` the reference this skill's load gave, with `at` set to
@@ -45,8 +45,8 @@ the question is open (a different dashboard would answer a different question), 
   every viewer sees their own access, so a refusal is a normal state, and the figure is never typed into the page. Use this for lists, simple counts and anything
   a person should see change when they open it.
 - **Written.** Where it takes code (a join, a ratio, a trend), run the program now and write the result as the app's own data with
-  `app_change` (`set` one entry per day, the date as the key) and draw it newest first with its `written_at` as "as of". A later turn
-  or a scheduled run writes the next entry; the app is not rebuilt.
+  `app_change` with act `set_data`, one entry per day keyed by date. Draw the newest entry first, with its `written_at` as "as of".
+  Later turns and scheduled runs write the next entry without rebuilding the App.
 - Never mix them silently: each figure says whether it is live or as of a date.
 
 ## 4. Choose the form of each figure
@@ -104,16 +104,15 @@ Read the page once more against `references/anti-patterns.md` before it is writt
 
 ## 8. Publish once, then check
 
-Make it with `app_change` (`create`). To change an app already made (here or in an earlier chat: `find` it, then `read` it), use
-`app_change` (`edit` with `edits`, or `rewrite` with the whole `html`); never make a second copy. Mark every figure with `data-source` and `data-field` where it comes from
-a source, so a number can be traced; a refused or failed source says why where the figure would be.
+For a new App, use `app_change` with act `create`. For an existing App, `find` and `read` it first.
+Use `app_change` with act `edit` for small `edits` or `app_change` with act `rewrite` for the whole `html`. Keep the same App.
+Mark each figure with `data-source` and `data-field` where it comes from a source, and show any failure where the figure belongs.
 
-After each write, the result carries the app tool's check report: the app run once, headless, in the light theme at the pane's width, its
-controls tried once, listing what it raised (uncaught errors, console errors) and drew wrong (invalid text such as NaN, a chart that drew
-nothing, labels overlapping or cut off). Fix what the report confirms until it is clean, stopping only when a fix changes nothing, then say what still fails. That report is the only look
-you get: it is words, not a picture, it does not run dark, and its live sources stay `loading` (there is no person), so it proves the controls,
-the loading state and the page's structure, not how the live figures or the colours draw. Colour and dark mode rest on the validator and the
-tokens. Say so, and never claim more than the report shows.
+Read the save report for script errors, blank charts and clipped or overlapping labels. It checks the layout without viewer data.
+Inspect the saved App with `read` using `view` `picture`. For an interactive figure, use `app_read` with act `try_saved_app`
+and check the exact value you expect from the data after using the control. In web chat the person can watch the browser beside the conversation.
+Fix confirmed problems and check again. If a fix changes nothing, say what remains wrong.
+Report missing inputs and any theme you did not see. A preview cannot prove that a write persisted.
 
 ## Non-negotiables
 

@@ -33,7 +33,7 @@ import json
 import re
 import sys
 from collections import Counter
-from collections.abc import Iterable, Mapping
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 
 #: The contract's own shape version: a checker refuses a contract written for another.
@@ -46,11 +46,11 @@ NEAR_MISS = 0.9
 _FRONT = re.compile(r"\A﻿?---[ \t]*\r?\n(.*?)^---[ \t]*\r?\n?", re.M | re.S)
 _FIELD = re.compile(r"^([A-Za-z0-9_.-]+):[ \t]*(.*)$")
 _WORD = re.compile(r"\b[a-z][a-z0-9]*(?:_[a-z0-9]+)+\b")
-_TICKED = re.compile(r"`([a-z][a-z0-9]*(?:_[a-z0-9]+)+)`")
+_TICKED = re.compile(r"(?:(\b[Cc]all)\s+)?`([a-z][a-z0-9]*(?:_[a-z0-9]+)+)`(\s+with\s+`?act\b)?")
 _NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 _TOOL_ENTRY = re.compile(r"\s*([^\s,()]+)(?:\(([^)]*)\))?[\s,]*")
 #: ``act`` as a word (backticked or bare) then its value: backticked or a bare identifier.
-_ACT = re.compile(r"\bact\b`?[\s:=]*(?:`([A-Za-z_][\w]*)`|([A-Za-z_][\w]*))")
+_ACT = re.compile(r"\bact\b`?[\s:=]*(?:set\s+to\s+)?(?:`([A-Za-z_][\w]*)`|([A-Za-z_][\w]*))")
 _MENTION = re.compile(r"`([A-Za-z_][\w]*)`|\b([a-z][a-z0-9]*(?:_[a-z0-9]+)+)\b")
 
 
@@ -100,7 +100,8 @@ def unknown_tool_mentions(text: str, names: Iterable[str], known_words: Iterable
     """The words of ``text`` that read as a tool's name but that no tool has.
 
     A word is one when it is snake_case with its first part the family of at least three tool names (``file_``, ``app_``) and its last part
-    the end of one, or when it is a near miss of a tool name, or when it is written in backticks with such a first part and no tool, input or
+    the end of one, or when it is a near miss of a tool name. Backticked words count when introduced by "call", followed by "with act"
+    or starting with such a first part. They count only when there is no tool, input or
     choice by that name: a tool renamed or retired (``record_structure`` once ``organisation_authority_read`` replaced it, itself now ``record_read``) or an identifier the model no longer
     sees (``file_id`` once a file is shown by its ``continuation_ref``). A word of ``known_words`` (an input or a choice some tool declares) is never
     one, so ``record_class`` and ``from_questionnaire`` are not taken for a misspelled tool. ``near_miss=False`` judges the shape alone, and ``ticked=False`` leaves out the backticked names (a caller that has no ``known_words`` to give)."""
@@ -116,8 +117,8 @@ def unknown_tool_mentions(text: str, names: Iterable[str], known_words: Iterable
         shaped = word.split("_")[0] in heads and word.rsplit("_", 1)[1] in tails
         if shaped or (near_miss and difflib.get_close_matches(word, ordered, n=1, cutoff=NEAR_MISS)):
             found.add(word)
-    for word in _TICKED.findall(text) if ticked else ():
-        if word not in names and word not in known and word.split("_")[0] in heads:
+    for call, word, act in _TICKED.findall(text) if ticked else ():
+        if word not in names and word not in known and (call or act or word.split("_")[0] in heads):
             found.add(word)
     return found
 
@@ -300,9 +301,10 @@ def check_skill(where: str, text: str, contract: Mapping, known: set[str] | None
     name, description = fields.get("name", ""), fields.get("description", "")
     if not _NAME.match(name) or len(name) > ceilings["skill_name_characters"]:
         refused.append(f"{where}: name {name!r} must be lowercase letters, numbers and single hyphens, at most {ceilings['skill_name_characters']} characters.")
+    advert_line = advert_of(description, text)
     if not description:
         refused.append(f"{where}: it needs a description.")
-    elif (told := len(advert_of(description, text))) > ceilings["skill_description_characters"]:
+    elif (told := len(advert_line)) > ceilings["skill_description_characters"]:
         refused.append(f"{where}: Beacon is told {told} characters about it (its description, outcome and what it is not for, every hand-over included); "
                        f"the framework allows {ceilings['skill_description_characters']}.")
     if len(fields.get("compatibility", "")) > ceilings["skill_compatibility_characters"]:
@@ -311,14 +313,16 @@ def check_skill(where: str, text: str, contract: Mapping, known: set[str] | None
         refused.append(f"{where}: its body is {len(body):,} characters; a skill's body holds 1 to {ceilings['skill_body_characters']:,}.")
     refused += _allowed_tools(where, fields.get("allowed-tools", ""), tools)
     known = vocabulary(contract) if known is None else known
+    instructions = f"{advert_line}\n\n{body}"   # Beacon sees the invitation before it loads the procedure.
     refused += [f"{where}: it names {word}, which is not a tool Beacon is offered" + "".join(
                 f" (did you mean {near[0]}?)" for near in [difflib.get_close_matches(word, sorted(tools), n=1, cutoff=0.6)] if near) + "."
-                for word in sorted(unknown_tool_mentions(body, tools, known))]
-    refused += _act_choices(where, body, tools, contract.get("choice_properties", ()))
+                for word in sorted(unknown_tool_mentions(instructions, tools, known))]
+    refused += _act_choices(where, instructions, tools, contract.get("choice_properties", ()))
     return refused
 
 
-def check_plugin(files: Mapping[str, bytes], contract: Mapping, *, label: str = "") -> list[str]:
+def check_plugin(files: Mapping[str, bytes], contract: Mapping, *, label: str = "",
+                 check_examples: Callable[[str, str], list[str]] | None = None) -> list[str]:
     """Every refusal for a plugin's files (path to bytes, as the package holds them); empty when it is within the contract."""
     prefix = f"{label}/" if label else ""
     ceilings = contract["ceilings"]
@@ -334,7 +338,10 @@ def check_plugin(files: Mapping[str, bytes], contract: Mapping, *, label: str = 
         except UnicodeError:
             refused.append(f"{prefix}{path}: it is not UTF-8 text.")
             continue
-        refused += check_skill(f"{prefix}{path}", text, contract, known)
+        where = f"{prefix}{path}"
+        refused += check_skill(where, text, contract, known)
+        if check_examples is not None:
+            refused += check_examples(where, text)
     return refused
 
 

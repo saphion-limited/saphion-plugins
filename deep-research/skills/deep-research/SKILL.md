@@ -53,9 +53,8 @@ Take the parts one after another, finishing each before the next, and repeat thi
    taken out of context, so one is enough only for a plain fact that it states in full. A summary leads you to the original it cites: find that and read it.
 4. Stop this part when its questions are answered, or when new results only repeat what you have.
 
-**Your allowance.** A turn holds about 40 rounds of tool calls, shared by the whole report. Spend about four to six on each part, more when a
-part is the crux, and always keep five for writing and for correcting the report. When rounds run short, stop researching and write
-with what you have, saying what stayed open. An unfinished search delivers nothing; a report with a stated gap is still useful.
+**Budget the research.** Allow roughly four to six searches or reads per part. Stop earlier when the evidence answers the question.
+Spend more on the part the conclusion depends on. Leave time to write and check the report, and say which questions remain open.
 
 **Keep notes after each part**, so that nothing has to be searched for twice and the report writes itself. For each question:
 
