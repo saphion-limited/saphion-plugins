@@ -1,40 +1,40 @@
 ---
 name: "design-app"
-description: "Polished single-file HTML apps and pages for the side pane, design included"
+description: "Design and build a single-file HTML App for the side pane, including small tools and demos"
 user-invocable: false
 metadata:
-  outcome: "A polished, substantial single-file HTML app or page for the side pane: designed for its subject, clear hierarchy, light and dark themes, every state, accessible, and honest about its data."
+  outcome: "A single-file HTML App or page for the side pane: designed for its subject, clear hierarchy, light and dark themes, every state, accessible, and honest about its data."
   not-outcomes: |-
-    A quick or throwaway app, calculator or widget where no polish was asked for.
     Figures, tables, charts, records or places that Saphion already shows natively.
     A dashboard of the Organisation's own data, which is built live from it.
     Make a Word, PDF, PowerPoint or Excel file.
 ---
 # Design an app
 
-You are making a polished single-file HTML app or page that opens in Saphion's side pane: a
-calculator, an explorer of figures, a timeline, a dashboard, a briefing page, a small tool. You
-make it with `app_change` (`create`). This procedure carries the design and the mechanics of a good
-one (section 3 is the look). A quick throwaway app does not need it; a person who asks for something polished, presentable or
-substantial does. A dashboard of the Organisation's data is built with the dashboard procedure beside this one: that carries the
-data, this carries the page.
+Use `app_change` with act `create` to make a single-file HTML App that opens beside the chat.
+Give even a small calculator or demo the same care. Match the design to its task (section 3).
 
-An app already made, here or in an earlier chat, is changed in place with `app_change`: `find` it, `read` it, then its `edit` takes `edits` for a small
-change and its `rewrite` the whole new `html`. A second copy is never the answer. `read` with view `versions` lists the versions an app keeps and
-the `restore` change puts one back. The `delete` change puts an app into the Bin at once, and the person can restore it.
+To change an existing App, `find` and `read` it first. Use `app_change` with act `edit` for small `edits`
+or `app_change` with act `rewrite` for the whole `html`. Keep the same App. To restore an earlier version, `read` it with `view` `versions`,
+then use `record_change` with act `restore_file_version`, the App's `file_id` and the chosen version `number`.
+Deleting an App moves it to the Bin, where it can be restored.
 
-After each write the result carries a check report: the app was run as the pane runs it, its
-selects and tabs were used once, and what it raised (uncaught errors, console errors) and drew
-wrong (NaN or undefined text, blank charts, overlapping or cut-off labels) is listed. Fix what
-the report confirms until it is clean, stopping only when a fix changes nothing, then say what still fails. Never claim the app works beyond
-what the report shows. The check has no person to read for, so an app's live sources stay
-`loading` in it: it proves the loading state and the controls, not how the figures draw. Say so.
+After a create, edit or rewrite, read `verification` and `scope` for the saved version. Fix confirmed
+`whats_off` findings (script or console errors, invalid text, blank charts, overlapping or clipped labels).
+If a fix changes nothing, report what remains. A saved App can have an unavailable or partial check.
+The automatic save check has no viewer data. Inspect the saved App with `read` using `view` `picture`.
+To verify a particular interaction, use `app_read` with act `try_saved_app` on
+that saved version. It opens an isolated browser with the viewer's permitted preview inputs.
+When someone asks to watch, run the check. In web chat they can watch the check in the pane beside the conversation.
+The steps determine how long it takes. Give the starting expectation, the action and the exact visible result you expect from known inputs.
+If it fails, use the failing step and pictures to diagnose it. Check the same journey again after a fix.
+Report only what was checked. A preview cannot prove a write persisted or another person's view.
 
 ## 1. Decide first
 
 - **Is an app the right thing?** A table, chart, metric, records list, spreadsheet, progress
   visual or set of places on a map already has a native Saphion form: use that, never rebuild it
-  in HTML. A dashboard, scorecard or KPI page over Saphion's own data is a Saphion Dashboard (`dashboard_change`), not an app; a dashboard
+  in HTML. A dashboard, scorecard or KPI page over Saphion's own data is a Saphion Dashboard (dashboard_change), not an app; a dashboard
   made as an app is the exception, for an explicit ask for an app or data that is not Saphion's, and its figures and charts are drawn in the page. A project's programme belongs to the Programme timeline. An app is for bespoke
   interaction: explorers, calculators, simulations, 3D, games, a designed page.
 - **Default to business work:** reports, dashboards, explorers of figures, timelines, calculators, site and supplier
@@ -60,8 +60,9 @@ what the report shows. The check has no person to read for, so an app's live sou
   `@media (prefers-color-scheme: dark)` for a document with no `data-theme`. A canvas or WebGL
   scene reads its colours from the tokens (`getComputedStyle`) and redraws when the theme
   changes.
-- **Fill the pane.** It opens in the side pane: use its full width and height (`min-height:
-  100vh`, flexible layout, no fixed outer size) and stay usable as the pane narrows.
+- **Fit the space.** In the pane use `min-height: 100vh` with `box-sizing: border-box` so
+  padding fits. In a Document the content sets its own height. On a Dashboard or Whiteboard
+  use the space the card provides.
 - **Accessible.** Semantic HTML (`header`, `main`, headings in order), labels tied to inputs, real
   `<button type="button">`s, visible `:focus-visible`, contrast in both modes, meaning never
   carried by colour alone, and a text summary or table beside any canvas.
@@ -119,8 +120,12 @@ What follows is what an app needs beyond that.
 ## 5. Live Saphion data
 
 An app that shows the Organisation's own figures declares sources and draws what the host reads for
-whoever has it open. Do the reads yourself first, with the `find` or `read` you would normally use, to learn what comes back; then
-declare the same call and arguments and design the drawing from what it returned.
+whoever has it open. Find the information first and declare the same call and arguments.
+The viewer and the assistant can receive different fields. Check the saved source's `fields` against the paths
+the App uses, including in script. These are top-level and row field names. Nested maps and the rows of
+`empty_lists` are unconfirmed.
+Keep person references for linking. Display `lead_name` on Projects and Workspaces and `name` on People.
+An empty lead and an unknown person are different. Never display an identifier as a name.
 
 **The sources block.** Declare each source once, in one block, as the call you just made: the arguments of your `find` (`"find"`) or of
 your `read` (`"read"`: its `item_id`, `item_kind`, `view`, `at`, `text`):
@@ -128,7 +133,7 @@ your `read` (`"read"`: its `item_id`, `item_kind`, `view`, `at`, `text`):
 (`label` optional, else the source's name; `rows` optional, within the tool's limit). The host reads each source as the person
 viewing it, with their own access. `saphionData.get(name)` is `{status, data, message, read_at, has_more, total}` (status loading,
 refreshing, ok, refused, not_connected or error; `message` says why), `saphionData.onData((name, state) => draw())` runs on every change,
-`saphionData.refresh(name)` reads again (only when the person acts; never poll). `data` is what your own call returned. A source may also
+`saphionData.refresh(name)` reads again (only when the person acts; never poll). `data` is the viewer’s answer. A source may also
 state `act` and `args` for a read-only act of a connected system you have already used (an Outlook email list): the host reads it through
 whoever opens the app's own connection, never yours, so a viewer who has not connected that system gets `not_connected` and its `message`
 (the pane offers them Connect); draw that `message` in that section. `act` is the name of your own tool and `args` are the inputs it takes,
@@ -136,7 +141,7 @@ except what only a conversation holds: a well-known choice (`"folder_ref": "inbo
 calendar takes `start` and `end` (or `day`). A source names everything it reads, a Project included (`args.project`); one that omits it is
 refused. A `data-field` is a dotted path in `data`.
 
-**The app's own data.** What recurs (a daily summary) is written by Beacon, or a scheduled run, with `app_change`, and the app declares
+**The app's own data.** What recurs (a daily summary) is written by Beacon, or a scheduled run, with app_change, and the app declares
 the collection in the same block: `{"summary": {"label": "Daily summary", "app_data": "summaries", "rows": 30}}` (no `find`, no `act`).
 `saphionData.get("summary").data` is `{collection, entries, written_at}`: `entries` are `{key, value, written_at, written_by}` newest first.
 
@@ -146,15 +151,14 @@ the collection in the same block: `{"summary": {"label": "Daily summary", "app_d
   or `error`: say `message` where the figure would be; never another number. Empty: say what to do.
   `has_more`: say the figures cover the first rows only; for exact totals or groups declare a count
   read as its own source instead of counting rows in the page.
-- **Mark every figure.** Put `data-source` (and `data-field` for the value) on each figure, chart and
+- **Mark figures from declared sources.** Put `data-source` (and `data-field` for the value) on each figure, chart and
   table drawn from a source, so a number can be traced to where it was read. Calculations over `data`
   are yours, in the page, from the source's own values; state the formula.
 - **Name everything.** A source reads as whoever opens the app, with no conversation behind it: name
   the Project or class it reads.
-- **Data that recurs is the app's own data.** A daily summary or a status you work out is not typed
-  into the app or regenerated: `set` entries with `app_change` (the same key replaces its entry;
-  use the date; `update` sets fields into one) and draw them newest first with their `written_at` as "as of". Design the app once;
-  later turns and scheduled runs only write data.
+- **Data that recurs is the App's own data.** Use `app_change` with act `set_data` to replace an entire entry,
+  keyed by date for a daily summary. Use `app_change` with act `update_data` for individual fields of an existing entry.
+  Show the newest entries first with `written_at` as "as of". Design the App once. Later runs only write data.
 
 ## 6. The person's files
 
