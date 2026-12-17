@@ -222,14 +222,8 @@
     "waiting_kind": [
      "access_request",
      "automation_decision",
-     "holding_up",
-     "overdue",
      "power_request",
-     "ready_to_finish",
-     "request_received",
-     "request_unsent",
-     "review",
-     "startable"
+     "review"
     ],
     "window": [
      "last_30_days",
@@ -657,6 +651,7 @@
          "q",
          "kinds",
          "stored_after",
+         "files_beside",
          "tier"
         ]
        }
@@ -715,6 +710,7 @@
          "q",
          "kinds",
          "stored_after",
+         "files_beside",
          "tier",
          "done_by"
         ]
@@ -995,6 +991,10 @@
      "field": {
       "maxLength": 96,
       "type": "string"
+     },
+     "files_beside": {
+      "default": false,
+      "type": "boolean"
      },
      "following": {
       "default": false,
@@ -1310,12 +1310,6 @@
      },
      "waiting_kind": {
       "enum": [
-       "overdue",
-       "startable",
-       "holding_up",
-       "ready_to_finish",
-       "request_unsent",
-       "request_received",
        "review",
        "access_request",
        "power_request",
@@ -1358,6 +1352,180 @@
     },
     "required": [
      "act"
+    ],
+    "type": "object"
+   }
+  },
+  "agent_change": {
+   "choices": {
+    "act": [
+     "delegate",
+     "message"
+    ],
+    "effort": [
+     "high",
+     "low",
+     "max",
+     "medium",
+     "xhigh"
+    ],
+    "model": [
+     "Beam",
+     "Blaze",
+     "Spark"
+    ]
+   },
+   "doors": [
+    "beacon",
+    "codeact"
+   ],
+   "family": "group_agent_change",
+   "schema": {
+    "additionalProperties": false,
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "delegate"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "name",
+         "message",
+         "model",
+         "effort"
+        ]
+       },
+       "required": [
+        "name"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "message"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "message",
+         "agent"
+        ]
+       },
+       "required": [
+        "agent"
+       ]
+      }
+     }
+    ],
+    "properties": {
+     "act": {
+      "enum": [
+       "delegate",
+       "message"
+      ],
+      "type": "string"
+     },
+     "agent": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+     },
+     "description": {
+      "maxLength": 240,
+      "minLength": 1,
+      "type": "string"
+     },
+     "effort": {
+      "enum": [
+       "low",
+       "medium",
+       "high",
+       "xhigh",
+       "max"
+      ],
+      "type": "string"
+     },
+     "message": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "type": "string"
+     },
+     "model": {
+      "enum": [
+       "Spark",
+       "Beam",
+       "Blaze"
+      ],
+      "type": "string"
+     },
+     "name": {
+      "maxLength": 64,
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "act",
+     "message"
+    ],
+    "type": "object"
+   }
+  },
+  "agent_read": {
+   "choices": {
+    "act": [
+     "result"
+    ]
+   },
+   "doors": [
+    "beacon",
+    "codeact"
+   ],
+   "family": "group_agent_read",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "act": {
+      "const": "result",
+      "default": "result",
+      "type": "string"
+     },
+     "after": {
+      "default": "",
+      "maxLength": 2048,
+      "type": "string"
+     },
+     "agent": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+     }
+    },
+    "required": [
+     "agent"
     ],
     "type": "object"
    }
@@ -23602,6 +23770,164 @@
     "type": "object"
    }
   },
+  "my_actions_read": {
+   "choices": {
+    "act": [
+     "actions_needing_you",
+     "actions_needing_you_page",
+     "linked_follow_ups",
+     "open_follow_up_counts"
+    ]
+   },
+   "doors": [
+    "beacon",
+    "codeact"
+   ],
+   "family": "group_my_actions_read",
+   "schema": {
+    "additionalProperties": false,
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "actions_needing_you"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act"
+        ]
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "actions_needing_you_page"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "after"
+        ]
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "linked_follow_ups"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "record_id",
+         "activity_ids"
+        ]
+       },
+       "required": [
+        "record_id",
+        "activity_ids"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "open_follow_up_counts"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "record_ids"
+        ]
+       },
+       "required": [
+        "record_ids"
+       ]
+      }
+     }
+    ],
+    "properties": {
+     "act": {
+      "enum": [
+       "actions_needing_you",
+       "actions_needing_you_page",
+       "linked_follow_ups",
+       "open_follow_up_counts"
+      ],
+      "type": "string"
+     },
+     "activity_ids": {
+      "items": {
+       "maxLength": 128,
+       "type": "string"
+      },
+      "maxItems": 100,
+      "minItems": 1,
+      "type": "array"
+     },
+     "after": {
+      "default": "",
+      "maxLength": 2048,
+      "type": "string"
+     },
+     "record_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+     },
+     "record_ids": {
+      "items": {
+       "maxLength": 128,
+       "type": "string"
+      },
+      "maxItems": 500,
+      "minItems": 1,
+      "type": "array"
+     }
+    },
+    "required": [
+     "act"
+    ],
+    "type": "object"
+   }
+  },
   "my_settings_change": {
    "choices": {
     "accent": [
@@ -25092,6 +25418,11 @@
      "act": {
       "const": "join_meeting",
       "default": "join_meeting",
+      "type": "string"
+     },
+     "agent_name": {
+      "default": "",
+      "maxLength": 64,
       "type": "string"
      },
      "connection_id": {
@@ -33631,6 +33962,11 @@
      "act": {
       "const": "write_rams",
       "default": "write_rams",
+      "type": "string"
+     },
+     "agent_name": {
+      "default": "",
+      "maxLength": 64,
       "type": "string"
      },
      "description": {
@@ -42457,6 +42793,11 @@
       "default": "write_tender_response",
       "type": "string"
      },
+     "agent_name": {
+      "default": "",
+      "maxLength": 64,
+      "type": "string"
+     },
      "brief": {
       "default": "",
       "maxLength": 1048576,
@@ -42539,164 +42880,6 @@
     "beacon"
    ],
    "family": "host"
-  },
-  "waiting_on_you_read": {
-   "choices": {
-    "act": [
-     "actions_needing_you",
-     "actions_needing_you_page",
-     "linked_follow_ups",
-     "open_follow_up_counts"
-    ]
-   },
-   "doors": [
-    "beacon",
-    "codeact"
-   ],
-   "family": "group_waiting_on_you_read",
-   "schema": {
-    "additionalProperties": false,
-    "allOf": [
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "actions_needing_you"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act"
-        ]
-       }
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "actions_needing_you_page"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "after"
-        ]
-       }
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "linked_follow_ups"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "record_id",
-         "activity_ids"
-        ]
-       },
-       "required": [
-        "record_id",
-        "activity_ids"
-       ]
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "open_follow_up_counts"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "record_ids"
-        ]
-       },
-       "required": [
-        "record_ids"
-       ]
-      }
-     }
-    ],
-    "properties": {
-     "act": {
-      "enum": [
-       "actions_needing_you",
-       "actions_needing_you_page",
-       "linked_follow_ups",
-       "open_follow_up_counts"
-      ],
-      "type": "string"
-     },
-     "activity_ids": {
-      "items": {
-       "maxLength": 128,
-       "type": "string"
-      },
-      "maxItems": 100,
-      "minItems": 1,
-      "type": "array"
-     },
-     "after": {
-      "default": "",
-      "maxLength": 2048,
-      "type": "string"
-     },
-     "record_id": {
-      "maxLength": 128,
-      "minLength": 1,
-      "type": "string"
-     },
-     "record_ids": {
-      "items": {
-       "maxLength": 128,
-       "type": "string"
-      },
-      "maxItems": 500,
-      "minItems": 1,
-      "type": "array"
-     }
-    },
-    "required": [
-     "act"
-    ],
-    "type": "object"
-   }
   },
   "web_read": {
    "choices": {},

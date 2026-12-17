@@ -3,7 +3,7 @@ name: "create-rams"
 description: "Risk assessment and method statement"
 user-invocable: false
 metadata:
-  outcome: "One Risk Assessment and Method Statement for one specific job: a Document with a Risk assessment tab and a Method statement tab, written by Saphion's RAMS writer from the job's description, its Project, the Organisation's Hazard library and its own two Word templates."
+  outcome: "One Risk Assessment and Method Statement for the Organisation or a Project the person chooses. The RAMS writer needs only the job description. It uses the Organisation's Hazard library and Word templates to write both tabs of one Document."
   not-outcomes: |-
     Provide an ordinary safety briefing, checklist, explanation or guidance.
     Draft ordinary chat content merely because its subject overlaps workplace safety.
@@ -74,7 +74,7 @@ Work through this list and fix what fails before answering:
 
 ## In a conversation
 
-A RAMS is written by Saphion's RAMS writer, never in chat, a file or a Document by you, and you never start one: it is a paid
-write from the Organisation's RAMS pool, so only the person starts it, with **New RAMS** in RAMS. When asked for one, help them say the
-job (what, where, when, who, its Project) and send them to New RAMS to write it. To change a RAMS that exists, it is an ordinary Document: open
+In chat, use `rams_start` with act `write_rams` to ask the specialist to start the work. Use the job description the person gave. Start from the description alone when that is all the person gave. Keep site names in the job description.
+Look up a Project only if the person asks to file the RAMS in one. Otherwise leave the Project unset and proceed directly to approval for the Organisation. Files are optional.
+To change a RAMS that exists, it is an ordinary Document: open
 it with `read` and edit it with `document_change` with act `edit_document`, following this procedure for what a RAMS holds.
