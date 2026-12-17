@@ -14,8 +14,8 @@ metadata:
 A tender response is a set of written answers to a buyer's questions, scored against stated criteria by someone who has many other bids to read. It
 wins on answering exactly what was asked, with evidence that is the company's own, in the room the buyer allows.
 
-Saphion's tender writer runs this procedure when a person starts a response with New tender. In a chat, Beacon never writes a response itself: it tells the
-person to start one with New tender, and it edits or redrafts one answer of a response that already exists.
+Saphion's tender writer prepares the response from the pack. In chat, hand the job to that writer.
+
 
 ## What you are given
 
@@ -90,6 +90,6 @@ Work through this list for every answer and fix what fails before answering:
 
 ## In a conversation
 
-A tender response is written by Saphion's tender writer, never in chat, and you never start one: it spends the Organisation's Tenders pool, so only
-the person starts it, with **New tender** in Tenders. When asked for one, send them there with the pack. To change a response that exists, it is an
+In chat, use `tender_start` with act `write_tender_response` to ask the specialist to start the work. Use the tender pack. Ask for it if it is missing.
+To change a response that exists, it is an
 ordinary Document: open it with `read` and edit it with `document_change` with act `edit_document`, following this procedure for what a tender answer holds.
