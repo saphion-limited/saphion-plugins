@@ -5192,6 +5192,19 @@
       "default": "",
       "maxLength": 200,
       "type": "string"
+     },
+     "status": {
+      "default": [],
+      "items": {
+       "enum": [
+        "active",
+        "paused",
+        "attention"
+       ],
+       "type": "string"
+      },
+      "maxItems": 3,
+      "type": "array"
      }
     },
     "type": "object"
@@ -39932,11 +39945,12 @@
        "enum": [
         "active",
         "paused",
-        "completed"
+        "completed",
+        "attention"
        ],
        "type": "string"
       },
-      "maxItems": 3,
+      "maxItems": 4,
       "type": "array"
      },
      "target_id": {
