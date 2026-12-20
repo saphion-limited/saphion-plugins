@@ -13452,6 +13452,15 @@
       "pattern": "^[A-Za-z0-9_-]{1,64}$",
       "type": "string"
      },
+     "WhiteboardInstrument": {
+      "enum": [
+       "pencil",
+       "marker",
+       "highlighter",
+       "brush"
+      ],
+      "type": "string"
+     },
      "WhiteboardOperation": {
       "additionalProperties": false,
       "allOf": [
@@ -13946,6 +13955,7 @@
              "color",
              "points",
              "width",
+             "instrument",
              "kind"
             ]
            },
@@ -14324,6 +14334,9 @@
          "id": {
           "$ref": "#/$defs/WhiteboardElementId"
          },
+         "instrument": {
+          "$ref": "#/$defs/WhiteboardInstrument"
+         },
          "kind": {
           "enum": [
            "shape",
@@ -14616,6 +14629,16 @@
            {
             "maxLength": 2000,
             "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "instrument": {
+          "anyOf": [
+           {
+            "$ref": "#/$defs/WhiteboardInstrument"
            },
            {
             "type": "null"
@@ -24204,6 +24227,8 @@
      "push_to_talk"
     ],
     "voice": [
+     "aabha",
+     "bailin",
      "beacon",
      "bossa",
      "brise",
@@ -24214,19 +24239,27 @@
      "gleam",
      "harema",
      "juni",
+     "lino",
      "marin",
      "meridian",
+     "nader",
      "nira",
      "noeul",
      "nuri",
+     "orkun",
      "quartz",
      "ripple",
+     "sandeul",
+     "senda",
      "shida",
      "sillage",
      "stone",
+     "tanyang",
      "tempo",
      "vesper",
-     "willow"
+     "willow",
+     "yaz",
+     "yomna"
     ]
    },
    "doors": [
@@ -25208,6 +25241,7 @@
          "quartz",
          "ripple",
          "vesper",
+         "aabha",
          "willow",
          "stone",
          "gleam",
@@ -25217,6 +25251,8 @@
          "cinder",
          "bossa",
          "tempo",
+         "senda",
+         "lino",
          "nuri",
          "juni",
          "flitz",
@@ -25225,7 +25261,14 @@
          "nira",
          "harema",
          "shida",
-         "noeul"
+         "noeul",
+         "sandeul",
+         "bailin",
+         "tanyang",
+         "yaz",
+         "orkun",
+         "yomna",
+         "nader"
         ],
         "type": "string"
        }
@@ -40151,10 +40194,10 @@
        "whiteboards",
        "projects",
        "workspaces",
-       "people",
-       "records",
+       "apps",
        "files",
-       "apps"
+       "records",
+       "people"
       ],
       "type": "string"
      },
@@ -41995,32 +42038,6 @@
     "type": "object"
    }
   },
-  "task": {
-   "choices": {},
-   "doors": [
-    "beacon"
-   ],
-   "family": "helpers",
-   "schema": {
-    "additionalProperties": false,
-    "properties": {
-     "description": {
-      "maxLength": 100,
-      "minLength": 1,
-      "type": "string"
-     },
-     "prompt": {
-      "minLength": 1,
-      "type": "string"
-     }
-    },
-    "required": [
-     "description",
-     "prompt"
-    ],
-    "type": "object"
-   }
-  },
   "task_create": {
    "choices": {},
    "doors": [
@@ -43282,6 +43299,15 @@
       "pattern": "^[A-Za-z0-9_-]{1,64}$",
       "type": "string"
      },
+     "WhiteboardInstrument": {
+      "enum": [
+       "pencil",
+       "marker",
+       "highlighter",
+       "brush"
+      ],
+      "type": "string"
+     },
      "WhiteboardOperation": {
       "additionalProperties": false,
       "allOf": [
@@ -43776,6 +43802,7 @@
              "color",
              "points",
              "width",
+             "instrument",
              "kind"
             ]
            },
@@ -44154,6 +44181,9 @@
          "id": {
           "$ref": "#/$defs/WhiteboardElementId"
          },
+         "instrument": {
+          "$ref": "#/$defs/WhiteboardInstrument"
+         },
          "kind": {
           "enum": [
            "shape",
@@ -44446,6 +44476,16 @@
            {
             "maxLength": 2000,
             "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "instrument": {
+          "anyOf": [
+           {
+            "$ref": "#/$defs/WhiteboardInstrument"
            },
            {
             "type": "null"
