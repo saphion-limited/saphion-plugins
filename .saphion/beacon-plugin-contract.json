@@ -400,13 +400,19 @@
         "after": {
          "maxLength": 2048,
          "type": "string"
+        },
+        "place": {
+         "maxLength": 136,
+         "type": "string"
         }
        },
        "propertyNames": {
         "enum": [
          "act",
          "after",
-         "category"
+         "category",
+         "unread",
+         "place"
         ]
        }
       }
@@ -809,6 +815,10 @@
         "after": {
          "maxLength": 2048,
          "type": "string"
+        },
+        "place": {
+         "maxLength": 200,
+         "type": "string"
         }
        },
        "propertyNames": {
@@ -1112,9 +1122,16 @@
       "type": "string"
      },
      "place": {
-      "default": "",
-      "maxLength": 200,
-      "type": "string"
+      "anyOf": [
+       {
+        "maxLength": 136,
+        "type": "string"
+       },
+       {
+        "maxLength": 200,
+        "type": "string"
+       }
+      ]
      },
      "product": {
       "default": "",
@@ -1173,6 +1190,10 @@
        "audit"
       ],
       "type": "string"
+     },
+     "unread": {
+      "default": false,
+      "type": "boolean"
      },
      "verbs": {
       "items": {
@@ -2782,7 +2803,8 @@
          "entry_context",
          "trigger",
          "graph",
-         "steps"
+         "steps",
+         "expected_enabled"
         ]
        },
        "required": [
@@ -2991,6 +3013,9 @@
        "kind"
       ],
       "type": "object"
+     },
+     "expected_enabled": {
+      "type": "boolean"
      },
      "graph": {
       "additionalProperties": true,
@@ -8767,6 +8792,11 @@
    "schema": {
     "additionalProperties": false,
     "properties": {
+     "project_id": {
+      "maxLength": 136,
+      "minLength": 1,
+      "type": "string"
+     },
      "when": {
       "default": "",
       "enum": [
@@ -24185,14 +24215,19 @@
      "record"
     ],
     "language": [
+     "ar-EG",
      "auto",
      "de",
      "en",
+     "en-IN",
+     "es-ES",
      "fr",
      "hi",
      "ja",
      "ko",
-     "pt-BR"
+     "pt-BR",
+     "tr",
+     "zh-CN"
     ],
     "measurement_units": [
      "imperial",
@@ -24207,6 +24242,11 @@
      "meadow",
      "ocean",
      "original"
+    ],
+    "reply_timing": [
+     "high",
+     "low",
+     "medium"
     ],
     "sidebar_density": [
      "comfortable",
@@ -25214,7 +25254,12 @@
          "fr",
          "hi",
          "ja",
-         "ko"
+         "ko",
+         "zh-CN",
+         "es-ES",
+         "tr",
+         "en-IN",
+         "ar-EG"
         ],
         "type": "string"
        },
@@ -25224,6 +25269,14 @@
          "ocean",
          "dusk",
          "meadow"
+        ],
+        "type": "string"
+       },
+       "reply_timing": {
+        "enum": [
+         "low",
+         "medium",
+         "high"
         ],
         "type": "string"
        },
@@ -25775,6 +25828,7 @@
      "logo"
     ],
     "name": [
+     "beacon_sharing",
      "chat_recall",
      "company_details",
      "conversation_retention",
@@ -25796,6 +25850,7 @@
      "tenders"
     ],
     "setting": [
+     "beacon_sharing",
      "chat_recall",
      "company_details",
      "conversation_retention",
@@ -27810,6 +27865,7 @@
        "financial_year",
        "company_details",
        "second_step",
+       "beacon_sharing",
        "memory_policy",
        "chat_recall",
        "default_tabs_project",
@@ -27895,6 +27951,7 @@
        "financial_year",
        "company_details",
        "second_step",
+       "beacon_sharing",
        "memory_policy",
        "chat_recall"
       ],
@@ -28115,6 +28172,7 @@
         "financial_year",
         "company_details",
         "second_step",
+        "beacon_sharing",
         "memory_policy",
         "chat_recall",
         "default_tabs_project",
@@ -28122,7 +28180,7 @@
        ],
        "type": "string"
       },
-      "maxItems": 10,
+      "maxItems": 11,
       "minItems": 1,
       "type": "array"
      },
@@ -40096,7 +40154,8 @@
          "query",
          "kinds",
          "classes",
-         "product"
+         "product",
+         "place"
         ]
        }
       }
@@ -40128,6 +40187,7 @@
          "query",
          "classes",
          "product",
+         "place",
          "kind",
          "after"
         ]
@@ -40204,6 +40264,11 @@
      "kinds": {
       "default": "",
       "maxLength": 200,
+      "type": "string"
+     },
+     "place": {
+      "default": "",
+      "maxLength": 136,
       "type": "string"
      },
      "product": {
