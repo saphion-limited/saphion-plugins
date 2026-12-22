@@ -34311,6 +34311,7 @@
      "changed",
      "changes",
      "comments",
+     "connections",
      "counts",
      "created",
      "data",
@@ -34443,6 +34444,7 @@
      },
      "view": {
       "enum": [
+       "connections",
        "picture",
        "counts",
        "data",
@@ -34483,7 +34485,6 @@
     "act": [
      "add_feedback",
      "archive",
-     "attach_email",
      "baseline",
      "choose_company",
      "correct_history",
@@ -34519,10 +34520,6 @@
     "if_name_taken": [
      "keep_both",
      "replace"
-    ],
-    "kind": [
-     "document",
-     "record"
     ],
     "mode": [
      "create_and_update",
@@ -35394,39 +35391,6 @@
        "properties": {
         "act": {
          "enum": [
-          "attach_email"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description",
-         "connection_id",
-         "conversation_id",
-         "message_id",
-         "target",
-         "mailbox_id"
-        ]
-       },
-       "required": [
-        "connection_id",
-        "conversation_id",
-        "message_id",
-        "target"
-       ]
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
           "set_import_mapping"
          ]
         }
@@ -35572,7 +35536,6 @@
        "delete",
        "restore",
        "file_from_email",
-       "attach_email",
        "set_import_mapping",
        "start_import_apply",
        "start_import_job",
@@ -35622,16 +35585,6 @@
      },
      "client_id": {
       "maxLength": 128,
-      "minLength": 1,
-      "type": "string"
-     },
-     "connection_id": {
-      "maxLength": 128,
-      "minLength": 1,
-      "type": "string"
-     },
-     "conversation_id": {
-      "maxLength": 1024,
       "minLength": 1,
       "type": "string"
      },
@@ -35702,11 +35655,6 @@
       "maxLength": 160,
       "type": "string"
      },
-     "mailbox_id": {
-      "default": "",
-      "maxLength": 320,
-      "type": "string"
-     },
      "mapping": {
       "additionalProperties": {
        "type": "string"
@@ -35720,11 +35668,6 @@
      },
      "match_key": {
       "maxLength": 512,
-      "type": "string"
-     },
-     "message_id": {
-      "maxLength": 512,
-      "minLength": 1,
       "type": "string"
      },
      "mode": {
@@ -35882,62 +35825,6 @@
       "maxLength": 255,
       "type": "string"
      },
-     "target": {
-      "discriminator": {
-       "propertyName": "kind"
-      },
-      "oneOf": [
-       {
-        "additionalProperties": false,
-        "properties": {
-         "document_id": {
-          "maxLength": 133,
-          "minLength": 1,
-          "type": "string"
-         },
-         "kind": {
-          "const": "document",
-          "type": "string"
-         }
-        },
-        "required": [
-         "kind",
-         "document_id"
-        ],
-        "type": "object"
-       },
-       {
-        "additionalProperties": false,
-        "properties": {
-         "kind": {
-          "const": "record",
-          "type": "string"
-         },
-         "record_id": {
-          "maxLength": 128,
-          "minLength": 1,
-          "type": "string"
-         },
-         "record_set_id": {
-          "maxLength": 128,
-          "minLength": 1,
-          "type": "string"
-         },
-         "resource_class": {
-          "maxLength": 128,
-          "type": "string"
-         }
-        },
-        "required": [
-         "kind",
-         "resource_class",
-         "record_set_id",
-         "record_id"
-        ],
-        "type": "object"
-       }
-      ]
-     },
      "text": {
       "maxLength": 20000,
       "minLength": 1,
@@ -36016,8 +35903,7 @@
      "read_import_job",
      "read_organisation_project_fields",
      "read_record",
-     "read_referencing_records",
-     "suggest_links"
+     "read_referencing_records"
     ],
     "kind": [
      "app"
@@ -36286,34 +36172,6 @@
        "properties": {
         "act": {
          "enum": [
-          "suggest_links"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "connection_id",
-         "message_id",
-         "mailbox_id"
-        ]
-       },
-       "required": [
-        "connection_id",
-        "message_id"
-       ]
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
           "linked_messages"
          ]
         }
@@ -36529,7 +36387,6 @@
        "preview_dependent_dates",
        "read_action_forecast",
        "read_class_home",
-       "suggest_links",
        "linked_messages",
        "list_import_jobs",
        "read_import_column_values",
@@ -36563,11 +36420,6 @@
      },
      "column": {
       "maxLength": 512,
-      "minLength": 1,
-      "type": "string"
-     },
-     "connection_id": {
-      "maxLength": 128,
       "minLength": 1,
       "type": "string"
      },
@@ -36656,22 +36508,12 @@
       "minLength": 1,
       "type": "string"
      },
-     "mailbox_id": {
-      "default": "",
-      "maxLength": 320,
-      "type": "string"
-     },
      "match": {
       "default": "all",
       "enum": [
        "all",
        "any"
       ],
-      "type": "string"
-     },
-     "message_id": {
-      "maxLength": 512,
-      "minLength": 1,
       "type": "string"
      },
      "parts": {
@@ -36773,6 +36615,65 @@
     },
     "required": [
      "act"
+    ],
+    "type": "object"
+   }
+  },
+  "record_read.connections": {
+   "choices": {
+    "item_kind": [
+     "Board",
+     "Team",
+     "chat",
+     "dashboard",
+     "document",
+     "file",
+     "person",
+     "project",
+     "record"
+    ]
+   },
+   "doors": [
+    "routed"
+   ],
+   "family": "group_record_read",
+   "schema": {
+    "additionalProperties": false,
+    "properties": {
+     "item_id": {
+      "type": "string"
+     },
+     "item_kind": {
+      "enum": [
+       "Board",
+       "dashboard",
+       "project",
+       "document",
+       "record",
+       "file",
+       "chat",
+       "person",
+       "Team"
+      ],
+      "type": "string"
+     },
+     "review": {
+      "default": false,
+      "type": "boolean"
+     },
+     "search": {
+      "default": "",
+      "maxLength": 160,
+      "type": "string"
+     },
+     "trail": {
+      "default": "",
+      "maxLength": 4096,
+      "type": "string"
+     }
+    },
+    "required": [
+     "item_id"
     ],
     "type": "object"
    }
