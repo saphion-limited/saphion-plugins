@@ -1280,6 +1280,8 @@
         "plan.replanned",
         "plan.cannot_fit",
         "reminder.request_chase",
+        "connection.items_deleted",
+        "connection.items_moved",
         "connector.request_decided",
         "power.request_decided",
         "plugin.created",
@@ -25150,6 +25152,9 @@
        "home_background_dynamic": {
         "type": "boolean"
        },
+       "home_background_image": {
+        "type": "string"
+       },
        "home_hints_dismissed": {
         "items": {
          "const": "favourites",
@@ -34553,10 +34558,15 @@
         "default": "",
         "maxLength": 2000,
         "type": "string"
+       },
+       "value": {
+        "maxLength": 32000,
+        "type": "string"
        }
       },
       "required": [
        "field",
+       "value",
        "accepted"
       ],
       "type": "object"
