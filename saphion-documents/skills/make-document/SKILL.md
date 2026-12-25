@@ -29,11 +29,11 @@ From `execute_code`, call `build_files` with exactly these fields: `program`, `l
   or an Organisation file, each by its id exactly as you were shown it (an attachment's `att-…`, a file's `mf_org_…`). Each is placed in the working directory under
   its own name made safe and the result lists the names: open the picture
   there (`document.add_picture("site-photo.png", width=Inches(5))`, `reportlab` `Image`), never
-  write its bytes into the program. Pictures, CSV, Excel, Word, PowerPoint and PDF, at most 15 MB
-  each; a file you cannot read here refuses the run, naming it.
+  write its bytes into the program. `build_files` says how large they may be; a file you cannot read
+  here refuses the run, naming it.
 - No network, no installs. Python has `python-docx`, `reportlab`, `pypdf`, `lxml`, `pillow` and
   `matplotlib`; Node has `docx`; LibreOffice and poppler are present. There is no OCR, so a scanned
-  PDF cannot be read. A program is stopped after about a minute.
+  PDF cannot be read. `build_files` says how long a program may run.
 
 | Job | Use |
 |---|---|

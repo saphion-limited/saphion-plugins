@@ -23,12 +23,12 @@ From `execute_code`, call `build_files` with exactly these fields: `program`, `l
 
 ## 1. What the program can reach
 
-- A run delivers up to **16 files**, each as its own card. No network and no installs. A program is stopped after about a minute.
+- A run delivers up to **16 files**, each as its own card. No network and no installs. `build_files` says how long a program may run.
 - The input files are every file you name in `input_file_ids`: a CSV, a workbook or a picture the person attached, or an
   Organisation file, each by its id exactly as you were shown it (an attachment's `att-…`, a file's `mf_org_…`). Each is placed in the working directory under its own name made
   safe and the result lists the names: open it there
-  (`openpyxl.load_workbook`, `pandas.read_csv`), never write its data into the program. At most 15 MB
-  each; a file you cannot read here refuses the run, naming it.
+  (`openpyxl.load_workbook`, `pandas.read_csv`), never write its data into the program. `build_files` says how large
+  they may be; a file you cannot read here refuses the run, naming it.
 - Python has `openpyxl` (default), `xlsxwriter`, `pandas` and `matplotlib`; the spreadsheet engine is
   LibreOffice.
 

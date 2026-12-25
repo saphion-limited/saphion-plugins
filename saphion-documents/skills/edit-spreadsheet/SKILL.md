@@ -106,5 +106,5 @@ It stops and delivers nothing, saying what and where:
   name (as the refusal printed it, for example `"accept_losses": ["shapes"]`). Never add one on your own.
 - **A formula count or a cell that differs** from what the plan explains: the file is not delivered.
 
-Limits: one run is stopped after about a minute, recalculation included, so a very large workbook is refused with that reason;
+Limits: the recalculation has a limit of its own, shorter than the run's, so a very large workbook is refused with that reason and the limit;
 at most 1,000 inserted rows and 5,000 cell edits in one plan. The script cannot open a workbook that is password protected.
