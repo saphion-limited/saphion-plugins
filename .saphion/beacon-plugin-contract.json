@@ -871,7 +871,7 @@
      "act_ids": {
       "default": [],
       "items": {
-       "maxLength": 128,
+       "maxLength": 640,
        "type": "string"
       },
       "maxItems": 50,
@@ -5530,10 +5530,6 @@
      "remove",
      "rename"
     ],
-    "basis": [
-     "count",
-     "effort"
-    ],
     "bucket": [
      "month",
      "quarter",
@@ -5590,10 +5586,6 @@
      "organisation",
      "person"
     ],
-    "period": [
-     "month",
-     "week"
-    ],
     "person": [
      "current"
     ],
@@ -5603,17 +5595,8 @@
      "rams",
      "tenders"
     ],
-    "scope": [
-     "organisation",
-     "person",
-     "team"
-    ],
     "team": [
      "current"
-    ],
-    "timescale": [
-     "month",
-     "week"
     ],
     "window": [
      "last_30_days",
@@ -5686,32 +5669,6 @@
      },
      "FilteredViewConfigInput": {
       "properties": {
-       "bindings": {
-        "additionalProperties": false,
-        "properties": {
-         "columns": {
-          "maxLength": 128,
-          "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._:@|/+=-]{0,127}$",
-          "type": "string"
-         },
-         "date": {
-          "maxLength": 128,
-          "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._:@|/+=-]{0,127}$",
-          "type": "string"
-         },
-         "person": {
-          "maxLength": 128,
-          "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._:@|/+=-]{0,127}$",
-          "type": "string"
-         },
-         "rows": {
-          "maxLength": 128,
-          "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._:@|/+=-]{0,127}$",
-          "type": "string"
-         }
-        },
-        "type": "object"
-       },
        "calendar": {
         "additionalProperties": false,
         "properties": {
@@ -5799,102 +5756,10 @@
        "predicate": {
         "$ref": "#/$defs/SemanticFilterInput"
        },
-       "schedule": {
-        "additionalProperties": false,
-        "properties": {
-         "label_by": {
-          "maxLength": 128,
-          "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._:@|/+=-]{0,127}$",
-          "type": "string"
-         },
-         "links": {
-          "default": true,
-          "type": "boolean"
-         },
-         "summary": {
-          "type": "boolean"
-         },
-         "timescale": {
-          "default": "week",
-          "enum": [
-           "week",
-           "month"
-          ],
-          "type": "string"
-         }
-        },
-        "type": "object"
-       },
        "sort": {
         "default": "",
         "maxLength": 1305,
         "type": "string"
-       },
-       "timeline": {
-        "additionalProperties": false,
-        "properties": {
-         "finish": {
-          "maxLength": 128,
-          "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._:@|/+=-]{0,127}$",
-          "type": "string"
-         },
-         "progress": {
-          "maxLength": 128,
-          "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._:@|/+=-]{0,127}$",
-          "type": "string"
-         },
-         "segment_by": {
-          "maxLength": 128,
-          "pattern": "^$|^[A-Za-z0-9][A-Za-z0-9._:@|/+=-]{0,127}$",
-          "type": "string"
-         },
-         "start": {
-          "maxLength": 128,
-          "minLength": 1,
-          "pattern": "^[A-Za-z0-9][A-Za-z0-9._:@|/+=-]{0,127}$",
-          "type": "string"
-         }
-        },
-        "required": [
-         "start"
-        ],
-        "type": "object"
-       },
-       "workload": {
-        "additionalProperties": false,
-        "properties": {
-         "basis": {
-          "default": "count",
-          "enum": [
-           "effort",
-           "count"
-          ],
-          "type": "string"
-         },
-         "period": {
-          "default": "week",
-          "enum": [
-           "week",
-           "month"
-          ],
-          "type": "string"
-         },
-         "scope": {
-          "default": "organisation",
-          "enum": [
-           "organisation",
-           "team",
-           "person"
-          ],
-          "type": "string"
-         },
-         "scope_id": {
-          "default": "",
-          "maxLength": 128,
-          "type": "string"
-         }
-        },
-        "type": "object"
        }
       },
       "type": "object"
@@ -9268,7 +9133,8 @@
          "page_id",
          "block",
          "emoji",
-         "quote"
+         "quote",
+         "reacted"
         ]
        },
        "required": [
@@ -9446,6 +9312,10 @@
       "maxLength": 2000,
       "minLength": 1,
       "type": "string"
+     },
+     "reacted": {
+      "default": true,
+      "type": "boolean"
      },
      "resolved": {
       "default": true,
@@ -28357,7 +28227,8 @@
          "act",
          "description",
          "entry_id",
-         "emoji"
+         "emoji",
+         "reacted"
         ]
        },
        "required": [
@@ -28447,6 +28318,10 @@
       "type": "array"
      },
      "pinned": {
+      "default": true,
+      "type": "boolean"
+     },
+     "reacted": {
       "default": true,
       "type": "boolean"
      }
@@ -35739,6 +35614,16 @@
          "minLength": 1,
          "type": "string"
         },
+        "first": {
+         "additionalProperties": true,
+         "maxProperties": 50,
+         "type": "object"
+        },
+        "label": {
+         "maxLength": 120,
+         "minLength": 1,
+         "type": "string"
+        },
         "member": {
          "maxLength": 120,
          "minLength": 1,
@@ -35762,6 +35647,7 @@
        },
        "required": [
         "field",
+        "label",
         "resource_class",
         "parent",
         "member"

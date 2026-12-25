@@ -23,12 +23,12 @@ From `execute_code`, call `build_files` with exactly these fields: `program`, `l
 ## 1. What the program can reach
 
 - A run delivers up to **16 files**, each as its own card. No network and no installs, so no downloaded images, icons or
-  fonts. A program is stopped after about a minute.
+  fonts. `build_files` says how long a program may run.
 - The input files are every file you name in `input_file_ids`: site photographs, drawings or tables the person attached,
   or Organisation files, each by its id exactly as you were shown it (an attachment's `att-…`, a file's `mf_org_…`). Each is placed in the working directory under its own name
   made safe and the result lists the names: put a photograph on a slide from
   there (`slide.shapes.add_picture("site-1.jpg", ...)`, `pptxgenjs` `addImage({path})`), never write its
-  bytes into the program. Pictures, CSV, Excel, Word, PowerPoint and PDF, at most 15 MB each; a file you
+  bytes into the program. `build_files` says how large they may be; a file you
   cannot read here refuses the run, naming it.
 - Node has `pptxgenjs`; Python has `python-pptx`, `pillow` and `matplotlib`. LibreOffice renders the
   checks. Fonts present: Calibri, Arial, Cambria, Times New Roman and Courier New (as metric-matched
