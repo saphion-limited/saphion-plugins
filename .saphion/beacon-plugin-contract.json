@@ -1221,6 +1221,8 @@
         "review.signed_off",
         "review.sent_back",
         "review.withdrawn",
+        "file.approved",
+        "file.issued",
         "change.proposed",
         "change.agreed",
         "change.declined",
@@ -30667,6 +30669,11 @@
         "maxProperties": 64,
         "type": "object"
        },
+       "folder_template": {
+        "default": "",
+        "maxLength": 128,
+        "type": "string"
+       },
        "from_offer": {
         "additionalProperties": false,
         "properties": {
@@ -34409,6 +34416,11 @@
     "on": [
      "opportunity",
      "response"
+    ],
+    "paste": [
+     "board",
+     "cells",
+     "rows"
     ]
    },
    "doors": [
@@ -35387,7 +35399,8 @@
          "row_columns",
          "profile_id",
          "default_project",
-         "relations"
+         "relations",
+         "paste"
         ]
        }
       }
@@ -35578,6 +35591,14 @@
      "on_item": {
       "maxLength": 170,
       "minLength": 1,
+      "type": "string"
+     },
+     "paste": {
+      "enum": [
+       "rows",
+       "cells",
+       "board"
+      ],
       "type": "string"
      },
      "profile_id": {
@@ -35850,6 +35871,7 @@
          "match",
          "sort",
          "project",
+         "folder_id",
          "kind",
          "after"
         ]
@@ -36370,6 +36392,11 @@
       },
       "maxItems": 20,
       "type": "array"
+     },
+     "folder_id": {
+      "default": "",
+      "maxLength": 128,
+      "type": "string"
      },
      "include_binned": {
       "default": false,
