@@ -16562,7 +16562,9 @@
    "choices": {
     "act": [
      "access",
-     "board_access"
+     "board_access",
+     "delete",
+     "restore"
     ],
     "edit": [
      "add",
@@ -16585,6 +16587,33 @@
    "schema": {
     "additionalProperties": false,
     "allOf": [
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "delete",
+          "restore"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "field_bin_id"
+        ]
+       },
+       "required": [
+        "field_bin_id"
+       ]
+      }
+     },
      {
       "if": {
        "properties": {
@@ -16739,6 +16768,8 @@
     "properties": {
      "act": {
       "enum": [
+       "delete",
+       "restore",
        "board_access",
        "access"
       ],
@@ -16797,6 +16828,9 @@
       },
       "maxItems": 100,
       "type": "array"
+     },
+     "field_bin_id": {
+      "type": "string"
      },
      "field_id": {
       "maxLength": 128,
@@ -16866,11 +16900,9 @@
      "add_choice",
      "change_board_field",
      "change_class_group",
-     "delete",
      "duplicate",
      "move",
      "remove",
-     "restore",
      "update"
     ],
     "action": [
@@ -17037,33 +17069,6 @@
     },
     "additionalProperties": false,
     "allOf": [
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "delete",
-          "restore"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description",
-         "field_bin_id"
-        ]
-       },
-       "required": [
-        "field_bin_id"
-       ]
-      }
-     },
      {
       "if": {
        "properties": {
@@ -17322,8 +17327,6 @@
     "properties": {
      "act": {
       "enum": [
-       "delete",
-       "restore",
        "add_choice",
        "change_board_field",
        "add",
@@ -17441,9 +17444,6 @@
      },
      "field": {
       "$ref": "#/$defs/FieldShape"
-     },
-     "field_bin_id": {
-      "type": "string"
      },
      "field_id": {
       "anyOf": [
@@ -29709,13 +29709,45 @@
   "project_access": {
    "choices": {
     "act": [
+     "create_shared",
      "duplicate",
      "duplicate_for_people",
-     "duplicate_for_teams"
+     "duplicate_for_teams",
+     "hand_on_lead",
+     "save_import_with_leads"
     ],
     "audience": [
      "private",
      "shared"
+    ],
+    "colour": [
+     "",
+     "#00b8db",
+     "#00bba7",
+     "#00bc7d",
+     "#2b7fff",
+     "#615fff",
+     "#7ccf00",
+     "#973c00",
+     "#a1a1a1",
+     "#ad46ff",
+     "#f6339a",
+     "#fb2c36",
+     "#ff6900",
+     "#ffb900",
+     "blue",
+     "brown",
+     "cyan",
+     "green",
+     "grey",
+     "indigo",
+     "lime",
+     "orange",
+     "pink",
+     "purple",
+     "red",
+     "teal",
+     "yellow"
     ],
     "principal_kind": [
      "person",
@@ -29727,6 +29759,10 @@
      "commenter",
      "editor",
      "viewer"
+    ],
+    "root_kind": [
+     "project",
+     "space"
     ]
    },
    "doors": [
@@ -29735,127 +29771,8 @@
    ],
    "family": "group_project_access",
    "schema": {
-    "additionalProperties": false,
-    "allOf": [
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "duplicate"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description",
-         "project_id",
-         "name",
-         "include_actions",
-         "fields",
-         "initial_access"
-        ]
-       }
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "duplicate_for_people"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description",
-         "project_id",
-         "name",
-         "include_actions",
-         "fields",
-         "role",
-         "people"
-        ]
-       },
-       "required": [
-        "role",
-        "people"
-       ]
-      }
-     },
-     {
-      "if": {
-       "properties": {
-        "act": {
-         "enum": [
-          "duplicate_for_teams"
-         ]
-        }
-       },
-       "required": [
-        "act"
-       ]
-      },
-      "then": {
-       "propertyNames": {
-        "enum": [
-         "act",
-         "description",
-         "project_id",
-         "name",
-         "include_actions",
-         "fields",
-         "role",
-         "teams"
-        ]
-       },
-       "required": [
-        "role",
-        "teams"
-       ]
-      }
-     }
-    ],
-    "properties": {
-     "act": {
-      "enum": [
-       "duplicate",
-       "duplicate_for_people",
-       "duplicate_for_teams"
-      ],
-      "type": "string"
-     },
-     "description": {
-      "maxLength": 240,
-      "minLength": 1,
-      "type": "string"
-     },
-     "fields": {
-      "additionalProperties": true,
-      "maxProperties": 64,
-      "type": [
-       "object",
-       "null"
-      ]
-     },
-     "include_actions": {
-      "default": false,
-      "type": "boolean"
-     },
-     "initial_access": {
+    "$defs": {
+     "InitialAccess": {
       "additionalProperties": false,
       "allOf": [
        {
@@ -29928,6 +29845,486 @@
         "type": "array"
        }
       },
+      "type": "object"
+     }
+    },
+    "additionalProperties": false,
+    "allOf": [
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "duplicate"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "project_id",
+         "name",
+         "include_actions",
+         "fields",
+         "initial_access"
+        ]
+       },
+       "required": [
+        "name"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "duplicate_for_people"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "project_id",
+         "name",
+         "include_actions",
+         "fields",
+         "role",
+         "people"
+        ]
+       },
+       "required": [
+        "name",
+        "role",
+        "people"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "duplicate_for_teams"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "project_id",
+         "name",
+         "include_actions",
+         "fields",
+         "role",
+         "teams"
+        ]
+       },
+       "required": [
+        "name",
+        "role",
+        "teams"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "create_shared"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "made"
+        ]
+       },
+       "required": [
+        "made"
+       ]
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "hand_on_lead"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "project_id",
+         "lead"
+        ]
+       }
+      }
+     },
+     {
+      "if": {
+       "properties": {
+        "act": {
+         "enum": [
+          "save_import_with_leads"
+         ]
+        }
+       },
+       "required": [
+        "act"
+       ]
+      },
+      "then": {
+       "propertyNames": {
+        "enum": [
+         "act",
+         "description",
+         "job_id"
+        ]
+       },
+       "required": [
+        "job_id"
+       ]
+      }
+     }
+    ],
+    "properties": {
+     "act": {
+      "enum": [
+       "duplicate",
+       "duplicate_for_people",
+       "duplicate_for_teams",
+       "create_shared",
+       "hand_on_lead",
+       "save_import_with_leads"
+      ],
+      "type": "string"
+     },
+     "description": {
+      "maxLength": 240,
+      "minLength": 1,
+      "type": "string"
+     },
+     "fields": {
+      "additionalProperties": true,
+      "maxProperties": 64,
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "include_actions": {
+      "default": false,
+      "type": "boolean"
+     },
+     "initial_access": {
+      "$ref": "#/$defs/InitialAccess"
+     },
+     "job_id": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+     },
+     "lead": {
+      "maxLength": 128,
+      "minLength": 1,
+      "type": "string"
+     },
+     "made": {
+      "additionalProperties": false,
+      "allOf": [
+       {
+        "anyOf": [
+         {
+          "properties": {
+           "name": {
+            "maxLength": 255,
+            "minLength": 1,
+            "type": "string"
+           }
+          },
+          "required": [
+           "name"
+          ]
+         },
+         {
+          "properties": {
+           "from_offer": {
+            "not": {
+             "type": "null"
+            }
+           }
+          },
+          "required": [
+           "from_offer"
+          ]
+         }
+        ]
+       },
+       {
+        "if": {
+         "properties": {
+          "root_kind": {
+           "enum": [
+            "space"
+           ]
+          }
+         },
+         "required": [
+          "root_kind"
+         ]
+        },
+        "then": {
+         "propertyNames": {
+          "not": {
+           "enum": [
+            "from_offer"
+           ]
+          }
+         }
+        }
+       }
+      ],
+      "properties": {
+       "client": {
+        "default": "",
+        "maxLength": 255,
+        "type": "string"
+       },
+       "colour": {
+        "default": "",
+        "enum": [
+         "",
+         "blue",
+         "indigo",
+         "purple",
+         "green",
+         "teal",
+         "yellow",
+         "orange",
+         "red",
+         "pink",
+         "brown",
+         "lime",
+         "cyan",
+         "grey",
+         "#2b7fff",
+         "#615fff",
+         "#ad46ff",
+         "#00bc7d",
+         "#00bba7",
+         "#ffb900",
+         "#ff6900",
+         "#fb2c36",
+         "#f6339a",
+         "#973c00",
+         "#7ccf00",
+         "#00b8db",
+         "#a1a1a1"
+        ],
+        "type": "string"
+       },
+       "description": {
+        "anyOf": [
+         {
+          "type": "string"
+         },
+         {
+          "items": {
+           "additionalProperties": true,
+           "type": "object"
+          },
+          "type": "array"
+         }
+        ],
+        "default": ""
+       },
+       "fields": {
+        "additionalProperties": {},
+        "maxProperties": 64,
+        "type": "object"
+       },
+       "folder_template": {
+        "default": "",
+        "maxLength": 128,
+        "type": "string"
+       },
+       "from_offer": {
+        "additionalProperties": false,
+        "properties": {
+         "kind": {
+          "maxLength": 60,
+          "minLength": 1,
+          "saphion.issued_references": true,
+          "type": "string"
+         },
+         "move": {
+          "additionalProperties": true,
+          "maxProperties": 64,
+          "type": "object"
+         },
+         "record_id": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+         },
+         "record_set_id": {
+          "default": "",
+          "maxLength": 128,
+          "type": "string"
+         },
+         "resource_class": {
+          "maxLength": 128,
+          "minLength": 1,
+          "type": "string"
+         }
+        },
+        "required": [
+         "resource_class",
+         "record_id",
+         "kind"
+        ],
+        "type": "object"
+       },
+       "initial_access": {
+        "$ref": "#/$defs/InitialAccess"
+       },
+       "lead": {
+        "default": "",
+        "maxLength": 200,
+        "type": "string"
+       },
+       "location": {
+        "additionalProperties": false,
+        "properties": {
+         "addressLine1": {
+          "anyOf": [
+           {
+            "maxLength": 200,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "addressLine2": {
+          "anyOf": [
+           {
+            "maxLength": 200,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "city": {
+          "anyOf": [
+           {
+            "maxLength": 200,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "country": {
+          "anyOf": [
+           {
+            "maxLength": 200,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "county": {
+          "anyOf": [
+           {
+            "maxLength": 200,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "postcode": {
+          "anyOf": [
+           {
+            "maxLength": 200,
+            "type": "string"
+           },
+           {
+            "type": "null"
+           }
+          ]
+         }
+        },
+        "type": "object"
+       },
+       "mark": {
+        "default": "",
+        "maxLength": 40,
+        "type": "string"
+       },
+       "name": {
+        "default": "",
+        "maxLength": 255,
+        "type": "string"
+       },
+       "root_kind": {
+        "default": "project",
+        "enum": [
+         "project",
+         "space"
+        ],
+        "type": "string"
+       },
+       "value": {
+        "default": 0.0,
+        "minimum": 0,
+        "type": "number"
+       }
+      },
       "type": [
        "object",
        "null"
@@ -29971,8 +30368,7 @@
      }
     },
     "required": [
-     "act",
-     "name"
+     "act"
     ],
     "type": "object"
    }
